@@ -2,81 +2,83 @@
 
 **中文** | [English](README.en.md)
 
-运行在 Android 上的 Java IDE，可在设备内编辑、编译、运行并打包 Java 程序。
+JIDE 是面向 Android 的 Java 集成开发环境。它以设备上的项目目录为工作区，在应用内完成代码编辑、项目分析、编译和运行，也可以将项目打包为标准 JAR。项目使用普通文件目录和 JAR 依赖，源码、资源与构建产物均可在文件系统中访问。
 
-## 功能
+![JIDE 编辑器](docs/screenshots/jide.png)
 
-- 自写代码编辑器：语法与语义高亮、代码补全、实时诊断、格式化、代码折叠、粘性行、缩放、选区操作
-- 设备内工具链：ECJ 编译、D8 脱糖，程序运行在独立的 `:runner` 进程中，该进程崩溃不影响编辑器
-- 数据库工作区：SQLite，支持查看表结构、编辑数据与导出
-- Git 面板：基于 JGit，提交、推送与历史均在应用内完成
-- 项目文件树、设置项，以及可执行 JAR 打包
+## Java 编辑与代码分析
 
-## 环境要求
+- **语义补全**支持根据项目源码和依赖补全类型、成员和包名，并提供方法参数提示与自动导入。默认使用 Eclipse JDT，也可在设置中切换到 JIDE 的自研引擎。
+- **诊断与导航**支持在编辑器中查看错误和警告、应用可用的快速修复，并通过项目检查定位其他文件中的问题。可在项目源码中跳转到声明、查找用法和查看方法使用次数。
+- **代码整理**使用 Eclipse JDT 格式化 Java 源码，可调整缩进、空格、换行和括号等规则。编辑器还提供 `import` 清理、正则查找替换、括号匹配、代码折叠和代码块对齐线。
+- **触屏编辑**支持多标签、标签置顶、撤销重做、双指缩放、软键盘快捷栏和深色主题。可配置定时自动保存与切到后台时自动保存。外部程序修改已打开的文件后，返回 JIDE 时可选择重新读取文件或保留编辑器中的内容。
 
-| 依赖 | 用途 |
+![编辑器](docs/screenshots/editor.png)
+
+![项目检查](docs/screenshots/project-diagnostics.png)
+
+![补全](docs/screenshots/completion.png)
+
+### 行内续写
+
+行内续写默认关闭。配置兼容 DeepSeek FIM（Fill-in-the-Middle）的 HTTPS 接口、模型和 API 密钥后，可在编辑器中流式预览续写内容，使用 Tab 采纳。启用后，相关代码上下文会发送至所配置的服务。
+
+![行内续写](docs/screenshots/inline-completion.png)
+
+## 项目、运行与 JAR 打包
+
+项目配置保存在根目录的 `jide.json` 中，源码目录和 JAR 依赖目录默认为 `src/` 和 `lib/`，可在「项目配置」中调整。
+
+- **设备端运行**使用 ECJ 编译源码，并由 Android Runtime（ART）执行。控制台提供标准输入，显示标准输出与错误输出，也可中止当前运行。
+- **入口类选择**在运行时优先使用当前文件中可运行的入口。运行和打包共用上次确认的入口记录，类仍在候选列表中时会默认选中。
+- **JAR 打包**生成 `out/项目名.jar`。没有入口类的项目可打包为库 JAR。需要附带依赖时，构建会生成同目录的 `项目名.lib/`，由 JAR 清单通过相对路径引用。移动产物时需保留两者的相对位置。
+- **运行参数**通过 `vmOptions` 配置。应用内运行支持 `-D` 系统属性。生成可执行 JAR 后可复制 OpenJDK 启动命令。
+
+![运行控制台](docs/screenshots/run-console.png)
+
+## Git 工作区
+
+Git 面板包含「更改」「历史」「参与文件」和「配置」四页，可直接在项目内完成常用操作。
+
+- 初始化仓库、查看工作区差异和提交历史，以及管理本地分支。
+- 按文件或目录设置参与范围，在提交表单中选择本次要提交的已保存文件。
+- 通过 HTTPS 克隆、拉取和推送。拉取仅支持快进。已有待推送提交时，右侧操作显示「推送」。没有待推送提交但有可提交的改动时，右侧操作显示「提交并推送」。
+
+![Git 更改](docs/screenshots/git-changes.png)
+
+## 数据库工具
+
+数据库面板可连接 MySQL 或 MariaDB，表数据和 SQL 控制台与源码使用同一标签栏。JDBC 驱动可按需下载或导入。
+
+- **SQL 控制台**可执行选中的 SQL 或光标所在语句，支持根据数据库结构提示表名和字段名，也可取消正在执行的查询。查询结果与执行输出分别显示，结果支持分页浏览。
+- **表数据**支持分页、`WHERE` 条件、`ORDER BY` 排序和列值筛选。可编辑的表支持暂存新增、修改和删除，暂存操作可撤销、重做，再提交至数据库。视图或缺少可用主键的表可只读浏览。
+- **表结构与导出**支持查看字段、键和索引，创建表，修改表结构及预览待执行的 SQL。SQL 文件可仅导出结构，也可同时包含数据。
+
+![数据库面板](docs/screenshots/database-panel.png)
+
+![SQL 控制台](docs/screenshots/database-query.png)
+
+![表数据](docs/screenshots/database-table.png)
+
+![表结构](docs/screenshots/database-info.png)
+
+## 兼容性
+
+| 项目 | 要求 |
 | --- | --- |
-| JDK 21（须包含 `jmods`） | 生成 `assets/java-core.jar` 与 `assets/java-api-*.jar`，即编辑器与编译器使用的 java.* API |
-| JDK 17（须包含 `jmods`） | 生成 `libs/java-se-extras.jar` |
-| Android SDK | 需要 `platform-tools`、任一 `platforms/android-*`，以及包含 aapt2 与 apksigner 的 `build-tools` |
-| Python 3.8 或更高 | 构建脚本 |
+| 应用 | Android 5.0（API 21）及以上，项目目录需对应用可读写 |
+| Git | Android 8.0（API 26）及以上 |
+| Java 语言级别与字节码目标 | Java 8、11、17 或 21，默认 17 |
 
-`jmods` 是官方 JDK 归档自带的目录，Temurin、Corretto 等发行版均包含。路径未被自动识别时可通过参数指定，完整参数见 `python build.py --help`。
+设备上的 Java SE API 可用范围由 Android 系统和 JIDE 的兼容层决定。生成带入口类的 JAR 后，也可在满足项目依赖的 OpenJDK 环境中运行。
 
-Android SDK 按以下顺序查找：`--sdk` 参数、`ANDROID_HOME`、`ANDROID_SDK_ROOT`、`local.properties` 中的 `sdk.dir`，最后是几个常见安装路径。`local.properties` 属于本机配置，已被 `.gitignore` 排除，内容形如：
+## 创建和运行项目
 
-```properties
-sdk.dir=D\:\\Android\\SDK
-```
+1. 安装 JIDE APK。从源码生成 APK 的步骤见[构建说明](docs/BUILD.md)。
+2. 在右上角菜单选择「创建项目」。新项目位于共享存储的 `JProjects/` 目录下，包含示例入口 `src/Main.java`。
+3. 在文件树中打开 `Main.java`，点击工具栏的运行按钮。示例程序在控制台输出 `Hello, JIDE!`。
 
-冒号与反斜杠按 Java properties 规则转义；也可以直接写 `sdk.dir=D:/Android/SDK`，脚本两种都接受。
-
-## 构建
-
-```sh
-python build.py          # 增量构建
-python build.py --clean  # 全量构建，先清空 .build
-```
-
-Windows 上可直接运行 `build.cmd`，它转发至 `build.py`。
-
-产物为 `dist/jide.apk` 与 `dist/jide.apk.idsig`。首次构建需先从本机 JDK 生成上述 jar，再执行编译、脱糖、打包与签名，耗时明显高于增量构建。
-
-说明：
-
-- `android.jar` 优先取仓库根目录，其次是 `$SDK/platforms/*/android.jar`。仓库不包含该文件，因为 Android SDK 的平台 jar 不可再分发。
-- 仓库不包含私钥。根目录缺少 `testkey.pk8` 与 `testkey.x509.pem` 时，脚本使用 `openssl` 生成一对自签名密钥写入 `signing/`，后续构建复用；如需使用自有密钥，将上述两个文件放入根目录即可。
-
-## 在 Android Studio 中编辑
-
-使用 Android Studio 打开仓库根目录，而非 `app/`。Gradle 仅用于编写与调试：
-
-```sh
-./gradlew assembleDebug     # 调试包
-./gradlew installDebug      # 安装到设备
-```
-
-正式包由 `python build.py` 生成。AGP 8.13 下 Gradle 的 release 变体在 `mergeDexRelease` 阶段失败：R8 不允许在一次 DEX 合并中将 `j$` 脱糖类与普通类混排，而随包提供的 ECJ、JDT 与 D8 均需脱糖。
-
-## 目录结构
-
-| 目录 | 内容 |
-| --- | --- |
-| `src/java`、`src/res`、`src/AndroidManifest.xml` | 应用代码、资源与清单 |
-| `shim/` | Android 缺失的 Java SE API 实现（`java.net.http`、`java.sql`、`java.lang.management`） |
-| `assets/` | 字体、模板与第三方许可；`java-*.jar` 由构建生成 |
-| `libs/` | 固定版本的 ECJ、D8/R8、JDT、JGit 与 desugar，构建过程不下载依赖 |
-| `extras-compat/`、`tools/stubs/` | 生成 `java-se-extras.jar` 与 `java-stubs.jar` 的输入 |
-| `tools/` | 构建流水线，入口为 `build-apk.py` |
-| `build.py`、`build.cmd` | 构建入口，`build.cmd` 转发至 `build.py` |
-| `app/`、`runtime-libs/`、`gradle*` | Android Studio 工程文件 |
-
-## 已知限制
-
-- 需同时安装两套包含 `jmods` 的 JDK（21 与 17），仅有一套无法生成全部资产。
-- Gradle 的 release 变体不可用，发布包由 `python build.py` 生成。
-- 首次构建需 `openssl` 生成签名密钥；提供自有密钥对可跳过该步骤。
-- 项目未配置 CI，构建环境为 Windows。
+使用已有项目时，在菜单中选择「打开项目」，指定项目根目录并根据目录结构检查「项目配置」。
 
 ## 许可
 
@@ -84,4 +86,6 @@ Windows 上可直接运行 `build.cmd`，它转发至 `build.py`。
 
 仓库中的第三方组件适用各自许可：ECJ、JDT 与 JGit 为 EPL-2.0；desugar_jdk_libs 运行时为 GPL-2.0 附加 Classpath Exception；D8/R8 为 BSD-3-Clause；JavaEWAH 与 Material Symbols 为 Apache-2.0；SLF4J 为 MIT；JetBrains Mono 为 OFL-1.1。版本与许可原文见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
-`assets/java-*.jar` 与 `libs/java-se-extras.jar` 由本机 JDK 生成，不在仓库中。分发这些产物时须遵守对应 JDK 的许可（OpenJDK 类库为 GPL-2.0 附加 Classpath Exception）。
+## 问题反馈
+
+提交 Issue 时，请注明 JIDE 版本、设备型号、Android 版本、复现步骤和完整错误信息。编译、补全或运行问题可附最小复现项目。

@@ -2,81 +2,83 @@
 
 [中文](README.md) | **English**
 
-A Java IDE that runs on Android: edit, compile, run and package Java programs on the device.
+JIDE is a Java integrated development environment for Android. It works on project directories stored on the device, so code editing, project analysis, compilation and execution all happen inside the app, and a project can be packaged as a standard JAR. Projects use ordinary directories and JAR dependencies: sources, resources and build output stay accessible in the file system.
 
-## Features
+![JIDE editor](docs/screenshots/jide.png)
 
-- Hand-written editor: syntax and semantic highlighting, code completion, live diagnostics, formatting, code folding, sticky lines, zoom, selection actions
-- On-device toolchain: ECJ compiles and D8 desugars; programs run in a separate `:runner` process, so a crash there does not affect the editor
-- Database workspace: SQLite, with schema browsing, data editing and export
-- Git panel on JGit: commit, push and history are all available in the app
-- Project file tree, settings, and packaging into an executable JAR
+## Java editing and code analysis
 
-## Requirements
+- **Semantic completion** completes types, members and package names from project sources and dependencies, with method parameter hints and automatic imports. Eclipse JDT is the default engine; the settings can switch to JIDE's own engine.
+- **Diagnostics and navigation** shows errors and warnings in the editor, applies the available quick fixes, and locates problems in other files through a project check. Within project sources it can go to a declaration, find usages and show method usage counts.
+- **Code organisation** formats Java sources with Eclipse JDT, with adjustable indentation, spacing, line wrapping and brace rules. The editor also provides `import` cleanup, regular-expression find and replace, bracket matching, code folding and block alignment guides.
+- **Touch editing** covers multiple tabs, tab pinning, undo and redo, pinch zoom, a soft-keyboard shortcut bar and a dark theme. Timed autosave and save-on-background are configurable. If an external program modifies an open file, returning to JIDE offers a choice between reloading the file and keeping the editor contents.
 
-| Requirement | Purpose |
+![Editor](docs/screenshots/editor.png)
+
+![Project diagnostics](docs/screenshots/project-diagnostics.png)
+
+![Completion](docs/screenshots/completion.png)
+
+### Inline completion
+
+Inline completion is off by default. After configuring an HTTPS endpoint, model and API key compatible with DeepSeek FIM (Fill-in-the-Middle), completions are streamed into the editor as a preview and accepted with Tab. Once enabled, the relevant code context is sent to the configured service.
+
+![Inline completion](docs/screenshots/inline-completion.png)
+
+## Projects, execution and JAR packaging
+
+Project configuration lives in `jide.json` at the project root. The source directory and the JAR dependency directory default to `src/` and `lib/` and can be changed in the project configuration.
+
+- **On-device execution** compiles sources with ECJ and runs them on the Android Runtime (ART). The console accepts standard input, shows standard output and standard error, and can stop the current run.
+- **Entry class selection** prefers a runnable entry in the current file. Running and packaging share the last confirmed entry, which stays selected while its class remains a candidate.
+- **JAR packaging** produces `out/<project>.jar`. A project without an entry class can be packaged as a library JAR. When dependencies must be bundled, the build also creates `<project>.lib/` alongside it and the JAR manifest references it by relative path, so the two must stay together when moved.
+- **Run options** are configured through `vmOptions`. In-app runs support `-D` system properties. After an executable JAR is generated, the OpenJDK launch command can be copied out.
+
+![Run console](docs/screenshots/run-console.png)
+
+## Git workspace
+
+The Git panel has four pages: Changes, History, Participating files and Configuration. Common operations are available inside the project.
+
+- Initialise a repository, inspect working-tree differences and commit history, and manage local branches.
+- Set the participating scope by file or directory, and choose which saved files the commit includes.
+- Clone, pull and push over HTTPS. Pull is fast-forward only. With unpushed commits the action reads Push; with no unpushed commits but commit-ready changes it reads Commit and push.
+
+![Git changes](docs/screenshots/git-changes.png)
+
+## Database tools
+
+The database panel connects to MySQL or MariaDB. Table data and the SQL console share the same tab strip as source files. JDBC drivers can be downloaded on demand or imported.
+
+- **SQL console** runs the selected SQL or the statement at the caret, suggests table and column names from the schema, and can cancel a running query. Results and execution output are shown separately, and results page through the data.
+- **Table data** supports paging, `WHERE` conditions, `ORDER BY` sorting and per-column value filters. Editable tables stage inserts, updates and deletes, with undo and redo before committing to the database. Views, or tables without a usable primary key, are read-only.
+- **Structure and export** shows columns, keys and indexes, creates tables, alters table structure and previews the SQL to be executed. A SQL file can contain the structure alone or structure with data.
+
+![Database panel](docs/screenshots/database-panel.png)
+
+![SQL console](docs/screenshots/database-query.png)
+
+![Table data](docs/screenshots/database-table.png)
+
+![Table structure](docs/screenshots/database-info.png)
+
+## Compatibility
+
+| Item | Requirement |
 | --- | --- |
-| JDK 21 (with `jmods`) | Generates `assets/java-core.jar` and `assets/java-api-*.jar`, the java.* API seen by the editor and the compiler |
-| JDK 17 (with `jmods`) | Generates `libs/java-se-extras.jar` |
-| Android SDK | Requires `platform-tools`, any `platforms/android-*`, and `build-tools` containing aapt2 and apksigner |
-| Python 3.8 or later | Build scripts |
+| App | Android 5.0 (API 21) or later, with a project directory the app can read and write |
+| Git | Android 8.0 (API 26) or later |
+| Java source level and bytecode target | Java 8, 11, 17 or 21; 17 by default |
 
-`jmods` ships with every official JDK archive, including Temurin and Corretto. If a path is not detected automatically it can be passed as an argument; run `python build.py --help` for the full list.
+Which Java SE APIs are available on a device depends on the Android system and on JIDE's compatibility layer. Once a JAR with an entry class is generated, it can also run in an OpenJDK environment that satisfies the project's dependencies.
 
-The Android SDK is located in this order: the `--sdk` argument, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `sdk.dir` in `local.properties`, then a few common install paths. `local.properties` is machine-specific and excluded by `.gitignore`; it looks like:
+## Creating and running a project
 
-```properties
-sdk.dir=D\:\\Android\\SDK
-```
+1. Install the JIDE APK. See the [build instructions](docs/BUILD.en.md) for building it from source.
+2. Choose Create project in the top-right menu. The new project is created under `JProjects/` in shared storage and contains an example entry point, `src/Main.java`.
+3. Open `Main.java` in the file tree and tap the run button in the toolbar. The example prints `Hello, JIDE!` to the console.
 
-The colon and backslashes follow Java properties escaping; `sdk.dir=D:/Android/SDK` is accepted as well.
-
-## Build
-
-```sh
-python build.py          # incremental
-python build.py --clean  # full rebuild, clears .build first
-```
-
-On Windows, run `build.cmd`, which forwards to `build.py`.
-
-The output is `dist/jide.apk` and `dist/jide.apk.idsig`. A first build generates the JDK-derived jars above, then compiles, desugars, packages and signs, so it takes noticeably longer than an incremental build.
-
-Notes:
-
-- `android.jar` is taken from the repository root first, then `$SDK/platforms/*/android.jar`. It is not shipped here, because the Android SDK platform jar is not redistributable.
-- No private key is committed. When `testkey.pk8` and `testkey.x509.pem` are absent from the repository root, the script generates a self-signed pair with `openssl` into `signing/` and reuses it for later builds. To use your own key, place those two files in the repository root.
-
-## Editing in Android Studio
-
-Open the repository root in Android Studio, not `app/`. Gradle is used only for writing and debugging:
-
-```sh
-./gradlew assembleDebug     # debug APK
-./gradlew installDebug      # install on a device
-```
-
-Release packages are produced by `python build.py`. Under AGP 8.13 the Gradle release variant fails at `mergeDexRelease`: R8 does not allow `j$` desugared classes and ordinary classes in one DEX merge, and the bundled ECJ, JDT and D8 all require desugaring.
-
-## Layout
-
-| Path | Content |
-| --- | --- |
-| `src/java`, `src/res`, `src/AndroidManifest.xml` | Application code, resources and manifest |
-| `shim/` | Java SE APIs missing on Android (`java.net.http`, `java.sql`, `java.lang.management`) |
-| `assets/` | Fonts, templates and third-party licenses; `java-*.jar` is generated by the build |
-| `libs/` | Pinned ECJ, D8/R8, JDT, JGit and desugar; the build downloads no dependencies |
-| `extras-compat/`, `tools/stubs/` | Inputs for `java-se-extras.jar` and `java-stubs.jar` |
-| `tools/` | Build pipeline, entry point `build-apk.py` |
-| `build.py`, `build.cmd` | Build entry points; `build.cmd` forwards to `build.py` |
-| `app/`, `runtime-libs/`, `gradle*` | Android Studio project files |
-
-## Known limitations
-
-- Two JDKs with `jmods` are required (21 and 17); one alone cannot generate every asset.
-- The Gradle release variant does not work; release packages are produced by `python build.py`.
-- A first build needs `openssl` to generate a signing key; supplying your own key pair skips this step.
-- The project has no CI; builds are done on Windows.
+To use an existing project, choose Open project in the menu, point at the project root and check the project configuration against the directory layout.
 
 ## License
 
@@ -84,4 +86,6 @@ The code is under the [Apache License 2.0](LICENSE), copyright Mus (see [NOTICE]
 
 Third-party components keep their own licenses: ECJ, JDT and JGit are EPL-2.0; the desugar_jdk_libs runtime is GPL-2.0 with the Classpath Exception; D8/R8 is BSD-3-Clause; JavaEWAH and Material Symbols are Apache-2.0; SLF4J is MIT; JetBrains Mono is OFL-1.1. Versions and license texts are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-`assets/java-*.jar` and `libs/java-se-extras.jar` are generated from your own JDK and are not in this repository. Redistributing those artifacts is subject to the corresponding JDK license (OpenJDK class libraries are GPL-2.0 with the Classpath Exception).
+## Reporting issues
+
+When filing an issue, include the JIDE version, device model, Android version, steps to reproduce and the complete error message. For compilation, completion or runtime problems, a minimal reproduction project helps.
