@@ -4,7 +4,7 @@
 
 JIDE 是面向 Android 的 Java 集成开发环境。它以设备上的项目目录为工作区，在应用内完成代码编辑、项目分析、编译和运行，也可以将项目打包为标准 JAR。项目使用普通文件目录和 JAR 依赖，源码、资源与构建产物均可在文件系统中访问。
 
-![JIDE 编辑器](docs/screenshots/jide.png)
+<p><img src="docs/screenshots/jide.png" width="320" alt="JIDE 编辑器"></p>
 
 ## Java 编辑与代码分析
 
@@ -13,17 +13,13 @@ JIDE 是面向 Android 的 Java 集成开发环境。它以设备上的项目目
 - **代码整理**使用 Eclipse JDT 格式化 Java 源码，可调整缩进、空格、换行和括号等规则。编辑器还提供 `import` 清理、正则查找替换、括号匹配、代码折叠和代码块对齐线。
 - **触屏编辑**支持多标签、标签置顶、撤销重做、双指缩放、软键盘快捷栏和深色主题。可配置定时自动保存与切到后台时自动保存。外部程序修改已打开的文件后，返回 JIDE 时可选择重新读取文件或保留编辑器中的内容。
 
-![编辑器](docs/screenshots/editor.png)
-
-![项目检查](docs/screenshots/project-diagnostics.png)
-
-![补全](docs/screenshots/completion.png)
+<p><img src="docs/screenshots/editor.png" width="240" alt="编辑器"> <img src="docs/screenshots/project-diagnostics.png" width="240" alt="项目检查"> <img src="docs/screenshots/completion.png" width="240" alt="补全"></p>
 
 ### 行内续写
 
 行内续写默认关闭。配置兼容 DeepSeek FIM（Fill-in-the-Middle）的 HTTPS 接口、模型和 API 密钥后，可在编辑器中流式预览续写内容，使用 Tab 采纳。启用后，相关代码上下文会发送至所配置的服务。
 
-![行内续写](docs/screenshots/inline-completion.png)
+<p><img src="docs/screenshots/inline-completion.png" width="320" alt="行内续写"></p>
 
 ## 项目、运行与 JAR 打包
 
@@ -34,7 +30,7 @@ JIDE 是面向 Android 的 Java 集成开发环境。它以设备上的项目目
 - **JAR 打包**生成 `out/项目名.jar`。没有入口类的项目可打包为库 JAR。需要附带依赖时，构建会生成同目录的 `项目名.lib/`，由 JAR 清单通过相对路径引用。移动产物时需保留两者的相对位置。
 - **运行参数**通过 `vmOptions` 配置。应用内运行支持 `-D` 系统属性。生成可执行 JAR 后可复制 OpenJDK 启动命令。
 
-![运行控制台](docs/screenshots/run-console.png)
+<p><img src="docs/screenshots/run-console.png" width="320" alt="运行控制台"></p>
 
 ## Git 工作区
 
@@ -44,7 +40,7 @@ Git 面板包含「更改」「历史」「参与文件」和「配置」四页�
 - 按文件或目录设置参与范围，在提交表单中选择本次要提交的已保存文件。
 - 通过 HTTPS 克隆、拉取和推送。拉取仅支持快进。已有待推送提交时，右侧操作显示「推送」。没有待推送提交但有可提交的改动时，右侧操作显示「提交并推送」。
 
-![Git 更改](docs/screenshots/git-changes.png)
+<p><img src="docs/screenshots/git-changes.png" width="320" alt="Git 更改"></p>
 
 ## 数据库工具
 
@@ -54,13 +50,7 @@ Git 面板包含「更改」「历史」「参与文件」和「配置」四页�
 - **表数据**支持分页、`WHERE` 条件、`ORDER BY` 排序和列值筛选。可编辑的表支持暂存新增、修改和删除，暂存操作可撤销、重做，再提交至数据库。视图或缺少可用主键的表可只读浏览。
 - **表结构与导出**支持查看字段、键和索引，创建表，修改表结构及预览待执行的 SQL。SQL 文件可仅导出结构，也可同时包含数据。
 
-![数据库面板](docs/screenshots/database-panel.png)
-
-![SQL 控制台](docs/screenshots/database-query.png)
-
-![表数据](docs/screenshots/database-table.png)
-
-![表结构](docs/screenshots/database-info.png)
+<p><img src="docs/screenshots/database-panel.png" width="190" alt="数据库面板"> <img src="docs/screenshots/database-query.png" width="190" alt="SQL 控制台"> <img src="docs/screenshots/database-table.png" width="190" alt="表数据"> <img src="docs/screenshots/database-info.png" width="190" alt="表结构"></p>
 
 ## 兼容性
 
