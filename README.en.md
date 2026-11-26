@@ -54,11 +54,6 @@ The database panel connects to MySQL or MariaDB. Table data and the SQL console 
 
 ## Settings
 
-The settings screen has two groups, Appearance and Editing.
-
-- **Appearance**: dark theme, pinned gutter, import of highlight configuration, sidebar expansion side.
-- **Editing**: save when sent to the background, autosave interval (0 disables timed saving), indent with Tab, indent width, code folding, block alignment guides and their minimum line count.
-
 <p><img src="docs/screenshots/settings.png" width="320" alt="Settings"></p>
 
 ## Compatibility
