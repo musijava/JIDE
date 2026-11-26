@@ -17,9 +17,9 @@ JIDE 是面向 Android 的 Java 集成开发环境。它以设备上的项目目
 
 ### 行内续写
 
-行内续写默认关闭。配置兼容 DeepSeek FIM（Fill-in-the-Middle）的 HTTPS 接口、模型和 API 密钥后，可在编辑器中流式预览续写内容，使用 Tab 采纳。启用后，相关代码上下文会发送至所配置的服务。
+行内续写默认关闭。配置兼容 DeepSeek FIM（Fill-in-the-Middle）的 HTTPS 接口、模型和 API 密钥后，可在编辑器中流式预览续写内容，使用 Tab 采纳。生成设置包含流式输出开关、内容过滤（校验重复声明与语义错误）、续写进度条、触发延迟，以及输入与输出的 token 上限。启用后，相关代码上下文会发送至所配置的服务。
 
-<p><img src="docs/screenshots/inline-completion.png" width="320" alt="行内续写"></p>
+<p><img src="docs/screenshots/inline-completion.png" width="240" alt="行内续写"> <img src="docs/screenshots/inline-completion-settings.png" width="240" alt="行内续写设置"></p>
 
 ## 项目、运行与 JAR 打包
 
@@ -51,6 +51,15 @@ Git 面板包含「更改」「历史」「参与文件」和「配置」四页�
 - **表结构与导出**支持查看字段、键和索引，创建表，修改表结构及预览待执行的 SQL。SQL 文件可仅导出结构，也可同时包含数据。
 
 <p><img src="docs/screenshots/database-panel.png" width="190" alt="数据库面板"> <img src="docs/screenshots/database-query.png" width="190" alt="SQL 控制台"> <img src="docs/screenshots/database-table.png" width="190" alt="表数据"> <img src="docs/screenshots/database-info.png" width="190" alt="表结构"></p>
+
+## 设置
+
+设置页分为「外观」与「编辑」两组。
+
+- **外观**：深色主题、行号列固定、导入高亮配置、侧边栏展开位置。
+- **编辑**：切到后台时自动保存、自动保存间隔（0 关闭定时保存）、用 Tab 缩进、缩进宽度、代码折叠、代码块对齐线及其最小行数。
+
+<p><img src="docs/screenshots/settings.png" width="320" alt="设置"></p>
 
 ## 兼容性
 

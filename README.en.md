@@ -17,9 +17,9 @@ JIDE is a Java integrated development environment for Android. It works on proje
 
 ### Inline completion
 
-Inline completion is off by default. After configuring an HTTPS endpoint, model and API key compatible with DeepSeek FIM (Fill-in-the-Middle), completions are streamed into the editor as a preview and accepted with Tab. Once enabled, the relevant code context is sent to the configured service.
+Inline completion is off by default. After configuring an HTTPS endpoint, model and API key compatible with DeepSeek FIM (Fill-in-the-Middle), completions are streamed into the editor as a preview and accepted with Tab. Generation settings cover streaming output, content filtering (checking duplicate declarations and semantic errors), a progress bar, a trigger delay, and input and output token limits. Once enabled, the relevant code context is sent to the configured service.
 
-<p><img src="docs/screenshots/inline-completion.png" width="320" alt="Inline completion"></p>
+<p><img src="docs/screenshots/inline-completion.png" width="240" alt="Inline completion"> <img src="docs/screenshots/inline-completion-settings.png" width="240" alt="Inline completion settings"></p>
 
 ## Projects, execution and JAR packaging
 
@@ -51,6 +51,15 @@ The database panel connects to MySQL or MariaDB. Table data and the SQL console 
 - **Structure and export** shows columns, keys and indexes, creates tables, alters table structure and previews the SQL to be executed. A SQL file can contain the structure alone or structure with data.
 
 <p><img src="docs/screenshots/database-panel.png" width="190" alt="Database panel"> <img src="docs/screenshots/database-query.png" width="190" alt="SQL console"> <img src="docs/screenshots/database-table.png" width="190" alt="Table data"> <img src="docs/screenshots/database-info.png" width="190" alt="Table structure"></p>
+
+## Settings
+
+The settings screen has two groups, Appearance and Editing.
+
+- **Appearance**: dark theme, pinned gutter, import of highlight configuration, sidebar expansion side.
+- **Editing**: save when sent to the background, autosave interval (0 disables timed saving), indent with Tab, indent width, code folding, block alignment guides and their minimum line count.
+
+<p><img src="docs/screenshots/settings.png" width="320" alt="Settings"></p>
 
 ## Compatibility
 
