@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp">
+
+    <LinearLayout
+        android:id="@+id/symbol_result_surface"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="35dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:duplicateParentState="true"
+        android:background="@drawable/bg_symbol_navigation">
+
+        <View
+            android:id="@+id/symbol_result_accent"
+            android:layout_width="3dp"
+            android:layout_height="match_parent"
+            android:background="@color/symbol_usages_accent" />
+
+        <TextView
+            android:id="@+id/symbol_result_snippet"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="10dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:fontFamily="monospace"
+            android:textColor="@color/symbol_usages_text"
+            android:textSize="11sp"
+            android:maxLines="2"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/symbol_result_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="7dp"
+            android:layout_marginRight="10dp"
+            android:fontFamily="monospace"
+            android:singleLine="true"
+            android:textColor="@color/symbol_usages_secondary"
+            android:textSize="10sp" />
+    </LinearLayout>
+</LinearLayout>

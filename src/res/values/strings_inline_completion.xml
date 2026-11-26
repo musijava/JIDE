@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inline_settings_title">行内续写</string>
+    <string name="inline_enabled">启用行内续写</string>
+    <string name="inline_privacy_notice">代码上下文会发送至所选服务</string>
+    <string name="inline_service_group">服务配置</string>
+    <string name="inline_request_group">生成设置</string>
+    <string name="inline_stream">流式输出</string>
+    <string name="inline_filter_content">过滤生成内容</string>
+    <string name="inline_filter_content_desc">校验重复声明和语义错误, 关闭后保留生成原文</string>
+    <string name="inline_show_progress">显示续写进度条</string>
+    <string name="inline_api_key">API 密钥</string>
+    <string name="inline_key_not_set">未配置</string>
+    <string name="inline_key_set">已配置</string>
+    <string name="inline_key_hint">留空保存将清除密钥</string>
+    <string name="inline_show_key">显示 API 密钥</string>
+    <string name="inline_hide_key">隐藏 API 密钥</string>
+    <string name="inline_key_unavailable">无法读取服务配置或 API 密钥, 请重新配置</string>
+    <string name="inline_model">模型</string>
+    <string name="inline_model_hint">需支持 FIM 代码续写</string>
+    <string name="inline_endpoint">API 地址</string>
+    <string name="inline_endpoint_hint">兼容 DeepSeek FIM 的 HTTPS 接口地址</string>
+    <string name="inline_delay">触发延迟</string>
+    <string name="inline_delay_hint">单位 ms, 0 表示不额外等待, 实际延迟动态调整</string>
+    <string name="inline_delay_summary">%1$d ms</string>
+    <string name="inline_max_input_tokens">最大输入 token 数</string>
+    <string name="inline_input_tokens_hint">提示词和全部代码上下文的总预算, 本地估算, 1024 至 32768 token</string>
+    <string name="inline_input_tokens_summary">约 %1$d token</string>
+    <string name="inline_invalid_input_tokens">请输入 1024 至 32768 之间的整数</string>
+    <string name="inline_max_tokens">最大输出 token 数</string>
+    <string name="inline_tokens_hint">单次生成 token 上限, 0 由服务决定</string>
+    <string name="inline_tokens_summary">%1$s</string>
+    <string name="inline_timeout">请求超时</string>
+    <string name="inline_positive_ms_hint">请求总时限, 单位 ms, 必须大于 0</string>
+    <string name="inline_stream_timeout_hint">首段内容和后续内容的最长等待时间, 单位 ms, 必须大于 0</string>
+    <string name="inline_timeout_summary">%1$d ms</string>
+    <string name="inline_stream_timeout_summary">%1$d ms</string>
+    <string name="inline_unlimited">由服务决定</string>
+    <string name="inline_invalid_number">请输入整数, 超时必须大于 0, 其余数值不得小于 0</string>
+    <string name="inline_invalid_model">请输入模型名称</string>
+    <string name="inline_invalid_key">API 密钥中不能有换行</string>
+    <string name="inline_invalid_endpoint">请输入 HTTPS 接口地址, 不含用户凭据或片段标识</string>
+    <string name="inline_save_failed">设置保存失败, 请重试</string>
+</resources>

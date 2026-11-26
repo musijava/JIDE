@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_tree_columns_count">列 (%1$d)</string>
+    <string name="database_tree_keys_count">键 (%1$d)</string>
+    <string name="database_tree_indexes_count">索引 (%1$d)</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp">
+
+    <LinearLayout
+        android:id="@+id/project_error_row_surface"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="35dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:duplicateParentState="true"
+        android:background="@drawable/bg_project_error_row">
+
+        <View
+            android:id="@+id/project_error_row_accent"
+            android:layout_width="3dp"
+            android:layout_height="match_parent"
+            android:background="@color/project_error_red" />
+
+        <ImageView
+            android:id="@+id/project_error_row_icon"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginLeft="10dp"
+            android:src="@drawable/ic_problem_error"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/project_error_message"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="8dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:textSize="12sp"
+            android:lineSpacingExtra="1dp" />
+
+        <TextView
+            android:id="@+id/project_error_location"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="7dp"
+            android:layout_marginRight="10dp"
+            android:fontFamily="monospace"
+            android:singleLine="true"
+            android:textSize="10sp" />
+    </LinearLayout>
+</LinearLayout>

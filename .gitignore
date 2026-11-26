@@ -1,0 +1,36 @@
+# 构建产物与缓存
+.build/
+build/
+app/build/
+runtime-libs/build/
+.gradle/
+.idea/
+__pycache__/
+*.pyc
+dist/
+signing/
+
+# 本机配置（Android Studio / SDK 路径）
+local.properties
+
+# 签名私钥，不提交
+testkey.pk8
+testkey.x509.pem
+
+# 构建时由本机 JDK 生成的资产，首次构建自动重建
+assets/java-core.jar
+assets/java-core.stamp
+assets/java-api-*.jar
+assets/java-api-*.stamp
+assets/java-stubs.jar
+assets/java-stubs.stamp
+libs/java-se-extras.jar
+
+# Android SDK 平台 jar，不可再分发
+android.jar
+
+# 其它
+*.class
+.DS_Store
+Thumbs.db
+.jide-build.lock

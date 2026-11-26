@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/database_root" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical">
+    <android.widget.Toolbar android:id="@+id/database_toolbar"
+        android:layout_width="match_parent" android:layout_height="?android:attr/actionBarSize" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal">
+        <Button android:id="@+id/database_sources_tab" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1" android:text="@string/database_sources" />
+        <Button android:id="@+id/database_console_tab" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1" android:text="@string/database_console" />
+    </LinearLayout>
+    <TextView android:id="@+id/database_status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="36dp" android:gravity="center_vertical"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp"
+        android:paddingBottom="6dp" android:textSize="13sp" android:textIsSelectable="true"
+        android:maxLines="3" android:ellipsize="end" />
+    <ProgressBar android:id="@+id/database_progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="3dp" android:indeterminate="true"
+        android:visibility="gone" />
+    <LinearLayout android:id="@+id/database_sources_panel" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+            android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+            <Button android:id="@+id/database_add_button" android:layout_width="wrap_content"
+                android:layout_height="match_parent" android:minWidth="72dp" android:text="@string/database_add" />
+            <Button android:id="@+id/database_connect_button" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" android:text="@string/database_connect" />
+            <Button android:id="@+id/database_browser_cancel" android:layout_width="wrap_content"
+                android:layout_height="match_parent" android:minWidth="72dp" android:visibility="gone"
+                android:text="@string/database_cancel" />
+            <ImageButton android:id="@+id/database_more_button" style="@style/ToolbarIconButton"
+                android:src="@drawable/ic_more" android:contentDescription="@string/database_more" />
+        </LinearLayout>
+        <ScrollView android:id="@+id/database_source_scroll" android:layout_width="match_parent"
+            android:layout_height="160dp" android:fillViewport="true">
+            <LinearLayout android:id="@+id/database_source_rows" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+        </ScrollView>
+        <TextView android:id="@+id/database_objects_header" android:layout_width="match_parent"
+            android:layout_height="36dp" android:gravity="center_vertical" android:paddingStart="12dp"
+            android:text="@string/database_objects_title" android:textStyle="bold" android:textSize="13sp" />
+        <ListView android:id="@+id/database_object_rows" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" android:divider="@null" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/database_console_panel" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical"
+        android:visibility="gone">
+        <EditText android:id="@+id/database_sql" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="2" android:minHeight="96dp"
+            android:gravity="top|start" android:padding="12dp" android:fontFamily="monospace"
+            android:textSize="14sp" android:inputType="textMultiLine|textNoSuggestions"
+            android:scrollbars="vertical|horizontal" android:hint="@string/database_sql_hint" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp">
+            <Button android:id="@+id/database_execute_button" android:layout_width="wrap_content"
+                android:layout_height="match_parent" android:text="@string/database_execute" />
+            <Button android:id="@+id/database_cancel_button" android:layout_width="wrap_content"
+                android:layout_height="match_parent" android:text="@string/database_cancel" />
+            <TextView android:id="@+id/database_result_note" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical"
+                android:paddingStart="8dp" android:paddingEnd="8dp" android:textSize="12sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/database_sql_note" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:paddingBottom="6dp" android:textSize="11sp" android:text="@string/database_sql_note" />
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="3" android:fillViewport="true">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:orientation="vertical">
+                <LinearLayout android:id="@+id/database_result_rows" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
+                <ListView android:id="@+id/database_result_list" android:layout_width="wrap_content"
+                    android:layout_height="0dp" android:layout_weight="1" android:dividerHeight="1dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+</LinearLayout>

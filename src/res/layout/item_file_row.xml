@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  文件树一行: [展开箭头(占位对齐) | 文件类型图标/文件夹图标 | 名字]。
+  行操作靠**长按**出菜单(负责人: 去掉右侧三点按钮)。
+  **整行只有 row_root 一个背景**(按下/选中反馈都由它承担), 子视图一律无背景、无阴影;
+  缩进在代码里按层级设置(负责人: 不要色点, 要文件类型图标)。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/row_root"
+    style="@style/TreeRow">
+
+    <ImageView
+        android:id="@+id/row_mark"
+        android:layout_width="@dimen/panel_mark_size"
+        android:layout_height="@dimen/panel_mark_size"
+        android:scaleType="center"
+        android:src="@drawable/ic_tree_arrow_right" />
+
+    <ImageView
+        android:id="@+id/row_icon"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginLeft="2dp"
+        android:scaleType="center"
+        android:src="@drawable/ic_file_generic" />
+
+    <TextView
+        android:id="@+id/row_name"
+        style="@style/TreeRowName" />
+
+</LinearLayout>

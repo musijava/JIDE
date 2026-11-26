@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inline_editor_unresolved">续写含无法解析的变量或方法，暂不能采纳</string>
+</resources>

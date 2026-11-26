@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/formatter_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/settings_bg">
+
+    <android.widget.Toolbar
+        android:id="@+id/formatter_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?android:attr/actionBarSize"
+        android:background="@color/toolbar_bg"
+        android:title="@string/formatter_settings_title" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/formatter_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/settings_pad_h"
+                android:layout_marginRight="@dimen/settings_pad_h"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp"
+                android:minHeight="36dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:singleLine="true"
+                android:inputType="text"
+                android:imeOptions="actionDone"
+                android:textSize="@dimen/settings_desc_text"
+                android:hint="@string/formatter_search_hint" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="@dimen/settings_pad_h"
+                android:paddingRight="@dimen/settings_pad_h"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/formatter_category"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="36dp"
+                    android:contentDescription="@string/formatter_category_label" />
+
+                <Button
+                    android:id="@+id/formatter_reset_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:minHeight="36dp"
+                    android:minWidth="0dp"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp"
+                    android:stateListAnimator="@null"
+                    android:textAllCaps="false"
+                    android:textSize="@dimen/settings_desc_text"
+                    android:text="@string/formatter_reset_all"
+                    android:background="@drawable/bg_app_dialog_button" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/formatter_count"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="@dimen/settings_pad_h"
+                android:paddingRight="@dimen/settings_pad_h"
+                android:paddingBottom="8dp"
+                android:textSize="@dimen/settings_desc_text" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <com.jide.app.ui.DatabaseTreeListView
+                    android:id="@+id/formatter_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:dividerHeight="1dp"
+                    android:clipToPadding="false"
+                    android:paddingBottom="24dp" />
+
+                <TextView
+                    android:id="@+id/formatter_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:padding="@dimen/settings_pad_h"
+                    android:textSize="@dimen/settings_desc_text"
+                    android:text="@string/formatter_no_results" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/formatter_shadow"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_gravity="top"
+            android:background="@drawable/bg_tab_bar_shadow" />
+    </FrameLayout>
+</LinearLayout>

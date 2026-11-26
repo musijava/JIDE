@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="quick_fix_accent_dark">#FF8AB4F8</color>
+    <string name="quick_fix_title">纠错</string>
+    <string name="quick_fix_checking">正在分析可用的修复操作...</string>
+    <string name="quick_fix_unavailable">此错误暂无可用的自动修复操作</string>
+    <string name="quick_fix_java_only">纠错当前支持 Java 代码</string>
+    <string name="quick_fix_stale">代码已变化，请重新选择纠错</string>
+    <string name="quick_fix_failed">无法分析纠错操作：%1$s</string>
+    <string name="quick_fix_cancel">取消</string>
+</resources>

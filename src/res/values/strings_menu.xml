@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_search">查找</string>
+    <string name="menu_go_to_line">跳转到行</string>
+    <string name="go_to_line_range">请输入 1 至 %1$d 之间的行号</string>
+    <string name="menu_project_operations">项目操作</string>
+</resources>

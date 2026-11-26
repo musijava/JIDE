@@ -1,0 +1,9 @@
+<resources>
+    <string name="database_r137_sort_ascending">升序</string>
+    <string name="database_r137_sort_descending">降序</string>
+    <string name="database_r137_confirm">确定</string>
+    <string name="database_r137_close">关闭</string>
+    <string name="database_r137_copy_all">复制全部</string>
+    <string name="database_r137_pending_title">未提交的更改</string>
+    <string name="database_r137_pending_stale">更改已发生变化，请重新打开预览</string>
+</resources>

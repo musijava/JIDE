@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ide_tab_strip">#FFD8DADE</color>
+    <color name="ide_tab_strip_dark">#FF212224</color>
+    <!-- Original one-pixel tab divider tint, now drawn at the shared AppBar bottom. -->
+    <color name="ide_appbar_divider">#33000000</color>
+    <color name="ide_appbar_divider_dark">#22FFFFFF</color>
+    <!-- Translucent selected blue surfaces leave the bar visible beneath the outline. -->
+    <color name="ide_tab_selected">#99DBE8FF</color>
+    <color name="ide_tab_selected_dark">#99243B63</color>
+    <color name="ide_tab_text">#FF2B2D30</color>
+    <color name="ide_tab_text_dark">#FFDFE1E5</color>
+    <color name="ide_tab_path">#FF737782</color>
+    <color name="ide_tab_path_dark">#FF9DA0A8</color>
+    <!-- Preserve the accent shared by the search options. -->
+    <color name="ide_tab_accent">#FF5C8FEA</color>
+    <color name="ide_tab_accent_dark">#FF5C8FEA</color>
+    <!-- Muted blue-gray outlines soften only the selected tab border. -->
+    <color name="ide_tab_outline">#FF98ABC6</color>
+    <color name="ide_tab_outline_dark">#FF536782</color>
+    <!-- Official expui nodes/class and fileTypes/anyType palettes; JIDE vector geometry. -->
+    <color name="ide_tab_java">#FF3574F0</color>
+    <color name="ide_tab_java_dark">#FF548AF7</color>
+    <color name="ide_tab_java_background">#FFE7EFFD</color>
+    <color name="ide_tab_java_background_dark">#FF25324D</color>
+    <color name="ide_tab_generic">#FF6C707E</color>
+    <color name="ide_tab_generic_dark">#FFCED0D6</color>
+    <color name="ide_tab_generic_background">#FFEBECF0</color>
+    <color name="ide_tab_generic_background_dark">#FF43454A</color>
+</resources>

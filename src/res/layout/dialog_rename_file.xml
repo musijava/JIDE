@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="4dp">
+    <EditText
+        style="@style/AppDialogInput"
+        android:id="@+id/dialog_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="34dp"
+        android:singleLine="true"
+        android:inputType="textNoSuggestions"
+        android:textSize="12sp" />
+    <CheckBox
+        android:id="@+id/java_rename_sync"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="32dp"
+        android:checked="true"
+        android:text="@string/rename_java_update_symbols"
+        android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,15 @@
+JavaEWAH 1.1.13
+Copyright Daniel Lemire and contributors.
+
+Licensing declaration from the published Maven POM:
+<ns0:licenses xmlns:ns0="http://maven.apache.org/POM/4.0.0">
+    <ns0:license>
+      <ns0:name>Apache 2</ns0:name>
+      <ns0:url>http://www.apache.org/licenses/LICENSE-2.0.txt</ns0:url>
+      <ns0:distribution>repo</ns0:distribution>
+      <ns0:comments>A business-friendly OSS license</ns0:comments>
+    </ns0:license>
+  </ns0:licenses>
+  
+
+Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0.txt

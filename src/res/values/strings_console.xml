@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="console_clear">清空</string>
+    <string name="console_tail">回到末尾</string>
+    <string name="console_copy">复制输出</string>
+    <string name="console_copied">输出已复制</string>
+    <string name="console_running">运行中</string>
+    <string name="console_finished">已结束</string>
+    <string name="console_minimize">最小化</string>
+    <string name="console_return">返回控制台</string>
+    <string name="console_rerun">重新运行</string>
+    <string name="console_terminate">终止</string>
+    <string name="console_stopping_status">正在停止...</string>
+    <string name="console_stopped_status">已停止</string>
+    <string name="console_input_closed_status">输入已结束</string>
+    <string name="console_input_retry">输入暂未接收，回车重试</string>
+    <string name="console_pending_tail">待输入 %1$d 字符，仅显示末尾；已提交内容会全部按顺序发送</string>
+    <string name="console_pending_tail_closed">未发送 %1$d 字符，仅显示末尾；程序已不再接收输入</string>
+</resources>

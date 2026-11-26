@@ -1,0 +1,11 @@
+<resources>
+    <color name="database_sql_run">#FF20803A</color>
+    <color name="database_sql_run_dark">#FF59A869</color>
+    <color name="database_sql_run_disabled">#FF91959F</color>
+    <color name="database_sql_run_disabled_dark">#FF737780</color>
+    <string name="project_directory_title">选择项目内的文件夹</string>
+    <string name="project_directory_up">上一级</string>
+    <string name="project_directory_select">选择此文件夹</string>
+    <string name="project_directory_empty">没有子文件夹</string>
+    <string name="project_directory_outside">请选择项目内的文件夹</string>
+</resources>

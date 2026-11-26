@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="find_panel_bg_dark">#FF212326</color>
+    <color name="find_panel_bg">#FFF2F2F2</color>
+    <color name="search_field_bg">#FFFFFFFF</color>
+    <color name="search_field_bg_dark">#FF2B2B2B</color>
+    <color name="search_field_border">#FFBFC3C9</color>
+    <color name="search_field_border_dark">#FF62676E</color>
+    <color name="search_option_checked">#FFE7EFFD</color>
+    <color name="search_option_checked_dark">#FF334965</color>
+</resources>

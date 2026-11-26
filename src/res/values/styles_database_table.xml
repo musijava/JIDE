@@ -1,0 +1,12 @@
+<resources>
+    <style name="DatabaseTableAction">
+        <item name="android:layout_width">28dp</item><item name="android:layout_height">30dp</item>
+        <item name="android:padding">6dp</item><item name="android:scaleType">fitCenter</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+    </style>
+    <style name="DatabaseTableActionDivider">
+        <item name="android:layout_width">1dp</item><item name="android:layout_height">16dp</item>
+        <item name="android:layout_marginStart">5dp</item><item name="android:layout_marginEnd">5dp</item>
+        <item name="android:background">@color/database_table_border</item>
+    </style>
+</resources>

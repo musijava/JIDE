@@ -1,0 +1,4 @@
+<resources>
+    <string name="database_column_manual_toggle">添加完整值</string>
+    <string name="database_column_manual_cancel">取消添加</string>
+</resources>

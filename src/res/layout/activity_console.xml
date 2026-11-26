@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  控制台: 复用编译产物, 准备 dex 后在独立运行进程执行, 原始输出实时显示。
+  结构全在 XML(自绘 View 之外不程序化建视图):
+  - 工具栏(返回 + 标题 + 停止, 菜单提供结束输入/回到末尾；选中操作栏复制/全选，未提交输入可剪切/删除);
+  - 输出区: 输出不显示行号;**行不换行**, 超宽靠横向滚动看(终端手感);
+  - 交互: **输出区本身就是输入区**(终端口径) —— 用户在行尾/尾行直接打字, 回车发送;
+    没有单独的输入框, 也没有发送按钮(程序输出与在途输入怎么拼, 规则在纯类 ConsoleInput)。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/console_bg">
+
+    <android.widget.Toolbar
+        android:id="@+id/console_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/toolbar_bg_light"
+        android:minHeight="?android:attr/actionBarSize" />
+
+    <TextView
+        android:id="@+id/console_buffer_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/console_pad"
+        android:paddingRight="@dimen/console_pad"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+    <com.jide.app.ui.ConsoleScrollView
+        android:id="@+id/console_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- 输出: 行**不换行**(wrap_content 在横向滚动容器里量到无界宽度), 超宽横向拖动查看 -->
+            <HorizontalScrollView
+                android:id="@+id/console_hscroll"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.jide.app.ui.ConsoleEditText
+                        android:id="@+id/console_out"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:gravity="top|left"
+                        android:inputType="text|textMultiLine|textNoSuggestions"
+                        android:allowUndo="false"
+                        android:imeOptions="actionSend|flagNoExtractUi"
+                        android:selectAllOnFocus="false"
+                        android:paddingLeft="@dimen/console_pad"
+                        android:paddingTop="@dimen/console_pad"
+                        android:paddingRight="@dimen/console_pad"
+                        android:paddingBottom="@dimen/console_pad"
+                        android:minWidth="@dimen/console_input_min"
+                        android:textSize="@dimen/console_text"
+                        android:textColor="@color/console_text"
+                        android:textColorHint="@color/console_hint"
+                        android:typeface="monospace"
+                        android:hint="@string/console_input_hint" />
+
+                    <!--
+                      输出区**本身就是输入区**(终端口径): 用户在行尾/尾行直接打字, 没有单独的输入框。
+                      程序输出由代码追加在这块文本的前面部分, 在途输入永远在末尾(ConsoleInput 的模型)。
+                    -->
+                </LinearLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+    </com.jide.app.ui.ConsoleScrollView>
+        <com.jide.app.ui.ConsoleSelectionHandles
+            android:id="@+id/console_selection_handles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+        <com.jide.app.ui.ConsoleScrollbars
+            android:id="@+id/console_scrollbars"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="false"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</LinearLayout>

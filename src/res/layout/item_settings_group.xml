@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/setting_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingLeft="@dimen/settings_pad_h"
+    android:paddingRight="@dimen/settings_pad_h"
+    android:paddingTop="@dimen/settings_group_pad_v"
+    android:paddingBottom="@dimen/settings_group_pad_v"
+    android:textSize="13sp"
+    android:textStyle="bold"
+    android:textColor="@color/accent"
+    android:accessibilityHeading="true" />

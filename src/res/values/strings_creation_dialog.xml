@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="creation_package_path">包路径：%1$s</string>
+    <string name="creation_directory_path">位置：%1$s</string>
+    <string name="creation_default_package">默认包</string>
+    <string name="java_type_kind">类型</string>
+</resources>

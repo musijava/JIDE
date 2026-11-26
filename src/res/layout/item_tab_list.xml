@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/tab_list_item_height"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingLeft="12dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/tab_list_title"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginRight="8dp"
+        android:gravity="center_vertical"
+        android:singleLine="true"
+        android:ellipsize="middle"
+        android:textSize="14sp" />
+
+    <ImageView
+        android:id="@+id/tab_list_pin"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginRight="6dp"
+        android:src="@drawable/ic_pin"
+        android:contentDescription="@string/tabs_pinned"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/tab_list_close"
+        android:layout_width="@dimen/tab_list_item_height"
+        android:layout_height="@dimen/tab_list_item_height"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_close"
+        android:background="@drawable/bg_icon_button" />
+</LinearLayout>

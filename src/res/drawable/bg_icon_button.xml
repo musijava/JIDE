@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 图标按钮的**圆形**点击反馈(刷新 / 三点菜单) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/icon_ripple">
+    <item android:id="@android:id/mask">
+        <shape android:shape="oval">
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+</ripple>

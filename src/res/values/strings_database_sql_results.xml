@@ -1,0 +1,11 @@
+<resources>
+    <string name="database_sql_page_position">第 %1$d / %2$d 页</string>
+    <string name="database_sql_page_rows_50">50 行</string>
+    <string name="database_sql_page_rows_100">100 行</string>
+    <string name="database_sql_page_rows_200">200 行</string>
+    <string name="database_sql_page_rows_500">500 行</string>
+    <string name="database_sql_page_summary">第 %1$d–%2$d 行，共 %3$d 行 · %4$d ms</string>
+    <string name="database_sql_value_preview"> · 长值显示预览</string>
+    <string name="database_sql_completed">已执行 · %1$d ms</string>
+    <string name="database_sql_result_loading_page">正在读取结果页...</string>
+</resources>

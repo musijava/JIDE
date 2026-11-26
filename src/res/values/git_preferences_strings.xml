@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="git_token_show">显示令牌</string>
+    <string name="git_token_hide">隐藏令牌</string>
+    <string name="git_configuration_edit_token_hint">已保存的令牌会自动填入并默认隐藏。可直接修改；修改配置后才能保存。</string>
+    <string name="git_history_more">加载更多</string>
+    <string name="git_participation_tab">参与文件</string>
+    <string name="git_create_branch">新建分支</string>
+</resources>

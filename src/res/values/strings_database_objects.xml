@@ -1,0 +1,25 @@
+<resources>
+    <string name="database_table_create">创建数据表</string>
+    <string name="database_table_create_name">数据表名称</string>
+    <string name="database_table_create_hint">点击字段以编辑</string>
+    <string name="database_table_create_primary">主键</string>
+    <string name="database_table_create_increment">自动递增</string>
+    <string name="database_table_create_notice">将在所选数据库中创建表，同名表不会被覆盖</string>
+    <string name="database_table_create_execute">创建</string>
+    <string name="database_table_creating">正在创建数据表...</string>
+    <string name="database_table_drop">删除数据表</string>
+    <string name="database_table_drop_title">删除表：%1$s</string>
+    <string name="database_table_drop_notice">将永久删除此表及全部数据，无法撤销，请核对数据库和表名</string>
+    <string name="database_table_drop_execute">删除表</string>
+    <string name="database_table_dropped">数据表已删除</string>
+    <string name="database_export">导出</string>
+    <string name="database_export_structure">仅导出结构</string>
+    <string name="database_export_complete">导出结构和全部数据</string>
+    <string name="database_export_busy">请先完成或取消当前导出</string>
+    <string name="database_export_preparing">正在生成 SQL 导出文件...</string>
+    <string name="database_export_saving">正在保存 SQL 文件...</string>
+    <string name="database_export_saved">已导出 %1$d 个表、%2$d 个视图，共 %3$d 行数据</string>
+    <string name="database_export_cancelled">已取消导出</string>
+    <string name="database_export_stale">导出任务已失效，请重新导出</string>
+    <string name="database_export_failed">导出失败：%1$s</string>
+</resources>

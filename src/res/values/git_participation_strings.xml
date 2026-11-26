@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="git_participation_title">参与 Git 的文件</string>
+    <string name="git_participation_hint">仅当前仓库。勾选允许参与 Git；文件夹设置作用于全部内容。其他 .gitignore 等忽略规则仍然生效。</string>
+    <string name="git_participation_tracking_hint">排除已跟踪项会保留本地文件；提交相应更改后停止跟踪。恢复参与后可在提交时重新勾选。</string>
+    <string name="git_participation_parent_hint">请先勾选上级文件夹。</string>
+    <string name="git_participation_up">上级目录</string>
+    <string name="git_participation_options">选择</string>
+    <string name="git_participation_select_level">当前目录全部参与</string>
+    <string name="git_participation_exclude_level">当前目录全部排除</string>
+    <string name="git_participation_excluded">查看已排除项</string>
+    <string name="git_participation_back">返回目录</string>
+    <string name="git_participation_location">%1$s · 已排除 %2$d 项</string>
+    <string name="git_participation_root">项目根目录</string>
+    <string name="git_participation_empty">此目录为空</string>
+    <string name="git_participation_no_exclusions">暂无排除项</string>
+    <string name="git_participation_loading">正在读取当前目录…</string>
+    <string name="git_participation_load_failed">读取失败，可在“选择”中刷新。</string>
+    <string name="git_participation_excluded_item">已排除</string>
+    <string name="git_participation_partial">部分参与</string>
+    <string name="git_participation_inherited">由上级文件夹排除</string>
+    <string name="git_participation_external">其他忽略规则已排除</string>
+    <string name="git_participation_tracked">已跟踪</string>
+    <string name="git_participation_staged">已有待提交更改</string>
+    <string name="git_participation_open_directory">打开文件夹 %1$s</string>
+    <string name="git_participation_checkbox">允许 %1$s 参与 Git</string>
+    <string name="git_participation_apply">应用</string>
+    <string name="git_participation_saved">Git 参与范围已保存</string>
+</resources>

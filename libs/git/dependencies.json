@@ -1,0 +1,49 @@
+[
+  {
+    "artifact": "org.eclipse.jgit",
+    "version": "5.13.5.202508271544-r",
+    "file": "jgit.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/eclipse/jgit/org.eclipse.jgit/5.13.5.202508271544-r/org.eclipse.jgit-5.13.5.202508271544-r.jar",
+    "sha256": "61ce363b10f81e97ca2954368a0f6ddb99d6208a0cf0bae622601bf802f4dd67",
+    "sha1": "166bc880beb891b201cd3216407fd4ffcd4930fd",
+    "licenseEntries": [],
+    "licenseSource": "https://repo.maven.apache.org/maven2/org/eclipse/jgit/org.eclipse.jgit/5.13.5.202508271544-r/org.eclipse.jgit-5.13.5.202508271544-r-sources.jar",
+    "licenseFile": "org.eclipse.jgit-about.html.txt"
+  },
+  {
+    "artifact": "JavaEWAH",
+    "version": "1.1.13",
+    "file": "javaewah.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/googlecode/javaewah/JavaEWAH/1.1.13/JavaEWAH-1.1.13.jar",
+    "sha256": "4c0fda2b1d317750d7ea324e36c70b2bc48310c0aaae67b98df0915d696d7111",
+    "sha1": "32cd724a42dc73f99ca08453d11a4bb83e0034c7",
+    "licenseEntries": [],
+    "licenseSource": "https://repo.maven.apache.org/maven2/com/googlecode/javaewah/JavaEWAH/1.1.13/JavaEWAH-1.1.13.pom",
+    "licenseFiles": [
+      "JavaEWAH-LICENSE.txt",
+      "Apache-2.0-LICENSE.txt"
+    ]
+  },
+  {
+    "artifact": "slf4j-api",
+    "version": "1.7.30",
+    "file": "slf4j-api.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.jar",
+    "sha256": "cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105c57",
+    "sha1": "b5a4b6d16ab13e34a88fae84c35cd5d68cac922c",
+    "licenseEntries": [],
+    "licenseSource": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30-sources.jar",
+    "licenseFile": "slf4j-api-source-license.txt"
+  },
+  {
+    "artifact": "slf4j-nop",
+    "version": "1.7.30",
+    "file": "slf4j-nop.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-nop/1.7.30/slf4j-nop-1.7.30.jar",
+    "sha256": "2d550dcefaea23d223b72027dbc7cbdb7327676ccefdd9cfe49cf9ea8e9ac8e0",
+    "sha1": "55d4c73dd343efebd236abfeb367c9ef41d55063",
+    "licenseEntries": [],
+    "licenseSource": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30-sources.jar",
+    "licenseFile": "slf4j-api-source-license.txt"
+  }
+]

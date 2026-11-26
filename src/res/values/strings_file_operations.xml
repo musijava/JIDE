@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tree_menu_new_java">新建 Java 类</string>
+    <string name="new_file_java_type">Java 类型</string>
+    <string name="new_file_plain">普通文件</string>
+    <string name="new_java_title">创建Java类</string>
+    <string name="hint_java_type_name">类名</string>
+    <string name="hint_plain_file_name">完整文件名</string>
+    <string name="java_kind_class">类</string>
+    <string name="java_kind_interface">接口</string>
+    <string name="java_kind_record">记录</string>
+    <string name="java_kind_enum">枚举</string>
+    <string name="java_kind_annotation">注解</string>
+    <string name="java_kind_exception">异常</string>
+    <string name="new_java_main">生成 main 方法</string>
+    <string name="new_java_record_unavailable">记录需要 JDK 16 或更高的项目级别</string>
+    <string name="err_java_type_name">请输入有效的 Java 类名，不含扩展名</string>
+    <string name="err_java_package_path">包目录名必须是有效的 Java 标识符</string>
+    <string name="err_file_name">文件名不能是 .、..，也不能包含路径分隔符</string>
+    <string name="rename_java_update_symbols">同步修改 Java 声明和使用处</string>
+    <string name="err_java_rename_name">同步重命名时请输入有效类名和 .java 扩展名</string>
+</resources>

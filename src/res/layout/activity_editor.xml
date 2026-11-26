@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  整屏结构(除编辑器本体是自绘 View 外, 全部界面都在这份 XML 里):
+  工具栏 / 标签栏 / 查找替换栏 / 主体[编辑器宿主与诊断徽章] / 快捷栏；文件树与遮罩覆盖整个页面
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/window_bg">
+
+    <LinearLayout
+        android:id="@+id/editor_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- AppBar 共享顶部控件；工具栏背景承接标签圆角外侧，查找外边距由 AppBar 绘制。 -->
+        <com.jide.app.ui.AppBar
+            android:id="@+id/appbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/toolbar_bg">
+
+            <!-- 顶部工具栏：项目标题、运行/撤销/重做和三点菜单。 -->
+            <android.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?android:attr/actionBarSize"
+                android:paddingStart="0dp"
+                android:contentInsetStart="16dp"
+                android:contentInsetStartWithNavigation="0dp"
+                android:titleMarginStart="0dp"
+                android:background="@color/toolbar_bg" />
+
+            <!--
+              标签区: [置顶独立视口 | 单行横向滚动标签 | 固定全部标签菜单] + 底部间距。
+              底部间距用一个**显式占位 View** 而不是父容器 padding —— padding 在
+              "高度 wrap_content + 横向滚动子视图"的组合下不容易看出效果(负责人反馈"好像没到 3dp")。
+              这个占位只在**有标签**时显示。
+            -->
+            <com.jide.app.ui.TopRoundedTabBar
+                android:id="@+id/tab_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_tab_bar">
+
+                <LinearLayout
+                    android:id="@+id/tab_strip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingStart="0dp"
+                    android:paddingTop="@dimen/tab_bar_content_inset"
+                    android:visibility="gone"
+                    android:gravity="center_vertical">
+
+                    <!-- 置顶标题保留完整宽度；极长名称在独立视口内滑动。 -->
+                    <HorizontalScrollView
+                        android:id="@+id/tab_pinned_scroll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fillViewport="false"
+                        android:scrollbars="none"
+                        android:overScrollMode="never"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/tab_pinned"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingStart="0dp"
+                            android:visibility="gone" />
+                    </HorizontalScrollView>
+
+                    <com.jide.app.ui.TabStripScrollView
+                        android:id="@+id/tab_scroll"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:scrollbars="none"
+                        android:paddingLeft="0dp"
+                        android:paddingRight="0dp">
+
+                        <!-- 起侧对齐留白属于滚动内容，随标签滑走；尾端只保留小间距。 -->
+                        <LinearLayout
+                            android:id="@+id/tab_row"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingStart="@dimen/tab_bar_content_inset"
+                            android:paddingEnd="6dp" />
+                    </com.jide.app.ui.TabStripScrollView>
+
+                    <ImageButton
+                        android:id="@+id/tab_all_button"
+                        android:layout_width="32dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="8dp"
+                        android:minHeight="26dp"
+                        android:padding="0dp"
+                        android:scaleType="fitCenter"
+                        android:background="@drawable/bg_tab_list_toggle"
+                        android:src="@drawable/ic_tab_list_chevron"
+                        android:contentDescription="@string/tabs_expand"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/tab_bar_gap"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:visibility="gone" />
+
+            </com.jide.app.ui.TopRoundedTabBar>
+
+            <!-- 查找替换与工具栏、标签栏同属顶部布局，显示时占用正常高度。 -->
+            <include layout="@layout/find_panel" />
+        </com.jide.app.ui.AppBar>
+
+        <FrameLayout
+            android:id="@+id/body"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/editor_area"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!-- 编辑区与诊断徽章；旧标签阴影叠层隐藏。 -->
+                <FrameLayout
+                    android:id="@+id/editor_overlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <!-- 编辑器本体在这里动态加入(每标签一个实例) -->
+                    <FrameLayout
+                        android:id="@+id/editor_host"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <!-- 无打开文件时的占位; 打开文件后由代码隐藏, 编辑器实例动态叠在其上 -->
+                        <include
+                            android:id="@+id/editor_empty"
+                            layout="@layout/editor_empty" />
+                    </FrameLayout>
+
+                    <com.jide.app.ui.DiagnosticBadge
+                        android:id="@+id/diagnostics_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_gravity="top|right"
+                        android:layout_marginTop="@dimen/diagnostics_badge_edge_gap"
+                        android:layout_marginRight="@dimen/diagnostics_badge_right_inset"
+                        android:visibility="gone"
+                        android:contentDescription="@string/project_diagnostics_open" />
+
+                    <!-- 保留旧阴影视图供现有主题接线使用，标签栏下方不再绘制阴影。 -->
+                    <View
+                        android:id="@+id/tab_bar_shadow"
+                        android:layout_width="match_parent"
+                        android:layout_height="3dp"
+                        android:layout_gravity="top"
+                        android:visibility="gone"
+                        android:background="@drawable/bg_tab_bar_shadow" />
+
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+        <!--
+          底部快捷插入栏: 手机上不好打的那串符号(Tab = ( ) [ ] { } & ? ! ; / | " ' _ + - * < > $ :),
+          点一下插到光标处。**只在键盘弹起时显示**; 键表**可在设置里改** —— 所以这里只给容器,
+          键由 Activity 按配置逐个充气 item_quick_key.xml(与文件树行/标签胶囊同一套做法)。
+        -->
+        <com.jide.app.ui.QuickKeysContainer
+            android:id="@+id/editor_keys_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:background="@color/toolbar_bg_light"
+            android:orientation="horizontal"
+            android:gravity="top">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <HorizontalScrollView
+                    android:id="@+id/editor_keys_scroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/editor_keys"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/key_toggle_height"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="@dimen/key_pad_h"
+                        android:paddingRight="@dimen/key_pad_h"
+                        android:paddingTop="@dimen/key_pad_v"
+                        android:paddingBottom="@dimen/key_pad_v" />
+                </HorizontalScrollView>
+
+                <ScrollView
+                    android:id="@+id/editor_keys_expanded_scroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:scrollbars="vertical"
+                    android:scrollbarStyle="insideOverlay">
+
+                    <!-- Match the horizontal first viewport: its trailing padding lives at
+                         the end of the whole symbol stream, not at each wrapped row. -->
+                    <LinearLayout
+                        android:id="@+id/editor_keys_grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingLeft="@dimen/key_pad_h"
+                        android:paddingRight="0dp"
+                        android:paddingTop="@dimen/key_pad_v"
+                        android:paddingBottom="@dimen/key_pad_v" />
+                </ScrollView>
+
+                <View
+                    android:id="@+id/editor_keys_divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_height"
+                    android:layout_gravity="top"
+                    android:background="@color/quick_keys_divider" />
+            </FrameLayout>
+
+        </com.jide.app.ui.QuickKeysContainer>
+
+    </LinearLayout>
+
+    <!-- 工具栏文件树槽、标签栏两侧停靠点与主体边缘共用浮层，空白不拦截触摸。 -->
+    <FrameLayout
+        android:id="@+id/database_entry_layer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_gravity="top|left"
+        android:elevation="6dp"
+        android:visibility="gone">
+
+        <com.jide.app.ui.DatabaseFloatingButton
+            android:id="@+id/file_tree_floating_button"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|left"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_menu"
+            android:contentDescription="@string/file_tree_panel" />
+
+        <com.jide.app.ui.DatabaseFloatingButton
+            android:id="@+id/database_floating_button"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|left"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_database_tool"
+            android:contentDescription="@string/database_panel" />
+
+        <com.jide.app.ui.DatabaseFloatingButton
+            android:id="@+id/git_floating_button"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|left"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_git_tool"
+            android:contentDescription="@string/git_title" />
+    </FrameLayout>
+
+    <!-- 侧栏和遮罩覆盖整个根内容区；边界按实测布局同步。 -->
+    <View
+        android:id="@+id/scrim"
+        android:elevation="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_gravity="top|start"
+        android:background="@color/scrim"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/sidebar_host"
+        android:elevation="12dp"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_gravity="top|start" />
+
+    <FrameLayout
+        android:id="@+id/database_dock"
+        android:clickable="true"
+        android:elevation="12dp"
+        android:layout_width="300dp"
+        android:layout_height="0dp"
+        android:layout_gravity="top|right"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/git_dock"
+        android:clickable="true"
+        android:elevation="12dp"
+        android:layout_width="300dp"
+        android:layout_height="0dp"
+        android:layout_gravity="top|left"
+        android:visibility="gone" />
+
+    <com.jide.app.ui.SidebarResizeHandle
+        android:id="@+id/sidebar_resize_handle"
+        android:layout_width="14dp"
+        android:layout_height="72dp"
+        android:layout_gravity="top|left"
+        android:elevation="14dp"
+        android:contentDescription="@string/sidebar_resize_files"
+        android:visibility="gone" />
+
+    <com.jide.app.ui.SidebarResizeHandle
+        android:id="@+id/database_resize_handle"
+        android:layout_width="14dp"
+        android:layout_height="72dp"
+        android:layout_gravity="top|left"
+        android:elevation="14dp"
+        android:contentDescription="@string/sidebar_resize_database"
+        android:visibility="gone" />
+
+    <com.jide.app.ui.SidebarResizeHandle
+        android:id="@+id/git_resize_handle"
+        android:layout_width="14dp"
+        android:layout_height="72dp"
+        android:layout_gravity="top|left"
+        android:elevation="14dp"
+        android:contentDescription="@string/sidebar_resize_git"
+        android:visibility="gone" />
+
+</FrameLayout>

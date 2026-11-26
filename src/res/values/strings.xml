@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JIDE</string>
+    <string name="app_title">Java IDE</string>
+    <string name="panel_no_project">未打开项目 · 点击右上角菜单打开项目</string>
+    <string name="set_case_sensitive">补全区分大小写</string>
+    <string name="set_enter_confirm">回车确认补全</string>
+    <string name="set_popup_wide">补全框铺满宽度</string>
+    <string name="set_diagnostics">错误诊断</string>
+    <string name="set_method_usage_analysis">分析使用次数</string>
+    <string name="set_unused_member_highlight">未使用成员标灰</string>
+    <string name="set_warnings">警告提示</string>
+    <string name="act_import_config">导入高亮配置</string>
+    <string name="set_show_diagnostic_status">显示错误检测状态</string>
+    <string name="settings_group_appearance">外观</string>
+    <string name="settings_group_editing">编辑</string>
+    <string name="settings_group_completion">代码补全</string>
+    <string name="settings_group_compilation">编译</string>
+    <string name="settings_group_diagnostics">错误与警告</string>
+    <string name="act_expand_folds">展开全部折叠</string>
+    <string name="err_project_path">这个目录无法映射成真实路径, 换一个位置试试</string>
+
+    <!-- 工具栏 -->
+    <string name="btn_undo">撤销</string>
+    <string name="btn_redo">重做</string>
+    <string name="btn_menu">菜单</string>
+
+    <!-- 工具栏 / 三点菜单 -->
+    <string name="action_run">运行</string>
+    <string name="action_save_all">保存</string>
+    <string name="action_build">打包</string>
+    <string name="action_open_project">打开项目</string>
+    <string name="action_close_project">关闭项目</string>
+    <string name="action_settings">设置</string>
+    <string name="action_project_config">项目配置</string>
+    <string name="dlg_project_config">项目配置 · %1$s</string>
+    <string name="hint_config_src">源码目录(相对项目根)</string>
+    <string name="hint_config_lib">依赖目录(相对项目根)</string>
+    <string name="hint_config_jdk">JDK 版本</string>
+    <string name="label_config_vm_options">运行参数（内置运行支持 -D，打包后可用 OpenJDK 参数）</string>
+    <string name="hint_config_vm_options">-Dapp.profile=dev</string>
+    <string name="jdk_8">8</string>
+    <string name="jdk_11">11</string>
+    <string name="jdk_17">17</string>
+    <string name="jdk_21">21</string>
+    <string name="action_pick_dir">选择</string>
+    <string name="err_config_write">配置写入失败: %1$s</string>
+    <string name="toast_config_saved">已生成 %1$s</string>
+    <string name="no_project">未打开项目</string>
+    <string name="built_jar">已打包: %1$s</string>
+    <string name="build_failed">打包失败: %1$s</string>
+    <string name="toast_project_opened">已打开项目: %1$s</string>
+    <string name="toast_project_closed">已关闭项目</string>
+    <string name="dlg_close_project">关闭项目</string>
+    <string name="dlg_close_project_msg">确认关闭项目</string>
+    <string name="run_no_main">没有找到可运行的 main 方法</string>
+    <string name="stepper_minus">−</string>
+    <string name="stepper_plus">+</string>
+
+    <!-- 设置项 -->
+    <string name="set_dark">深色主题</string>
+    <string name="set_use_tabs">用 Tab 缩进</string>
+    <string name="set_auto_save_background">切到后台时自动保存</string>
+    <string name="set_auto_save_interval">自动保存间隔</string>
+    <string name="set_auto_save_interval_desc">单位 秒, 0 关闭定时保存</string>
+    <string name="setting_integer_minimum">请输入至少 %1$d 的整数</string>
+    <string name="setting_integer_range">请输入 %1$d 至 %2$d 之间的整数</string>
+    <string name="auto_save_failed">有 %1$d 个文件自动保存失败, 修改仍保留在编辑器中</string>
+    <string name="set_tab_size">缩进宽度</string>
+    <string name="set_folding">代码折叠</string>
+    <string name="set_block_guides">代码块对齐线</string>
+    <string name="set_block_guide_min_lines">对齐线最小行数</string>
+    <string name="set_block_guide_min_lines_desc">代码块达到此行数时显示, 包含起始行和结束括号行</string>
+    <string name="set_gutter">行号列固定</string>
+    <string name="set_param_info">参数提示</string>
+    <string name="set_completion">自动补全</string>
+    <string name="set_diag_scroll">允许斜向滚动</string>
+    <string name="set_scroll_mode">惯性滚动方式</string>
+    <string name="scroll_mode_constant">固定减速度</string>
+    <string name="scroll_mode_system">系统惯性</string>
+    <string-array name="scroll_mode_options">
+        <item>@string/scroll_mode_constant</item>
+        <item>@string/scroll_mode_system</item>
+    </string-array>
+    <string name="set_scroll_inertia">滑动惯性</string>
+    <string name="set_scroll_inertia_desc" formatted="false">0 关闭惯性, 100 为默认值</string>
+    <string name="set_scroll_deceleration">惯性减速度</string>
+    <string name="set_scroll_deceleration_desc">单位 dp/s², 数值越大停止越快</string>
+    <string name="set_preserve_variable_names">保留参数名和局部变量名</string>
+    <string name="formatter_settings_title">格式化配置</string>
+    <string name="formatter_search_hint">搜索格式化选项</string>
+    <string name="formatter_category_label">按分类查看</string>
+    <string name="formatter_encoded_value">对齐编码 %1$s</string>
+    <string name="formatter_reset_all">恢复默认</string>
+    <string name="formatter_reset_all_message">恢复全部格式化默认值, 缩进方式和宽度沿用编辑设置</string>
+    <string name="formatter_no_results">没有找到相关规则</string>
+    <string name="formatter_count">显示 %1$d 项 共 %2$d 项 已修改 %3$d 项</string>
+    <string name="formatter_category_all">全部分类</string>
+    <string name="formatter_category_indent">缩进与制表符</string>
+    <string name="formatter_category_spaces">空格</string>
+    <string name="formatter_category_wrapping">换行与对齐</string>
+    <string name="formatter_category_blank">空行</string>
+    <string name="formatter_category_braces">大括号与括号</string>
+    <string name="formatter_category_comments">注释与文档</string>
+    <string name="formatter_category_other">其他</string>
+    <string name="formatter_current_value">当前 %1$s</string>
+    <string name="formatter_modified_value">当前 %1$s 已修改</string>
+    <string name="formatter_default_value">默认 %1$s</string>
+    <string name="formatter_deprecated">兼容旧版的选项</string>
+    <string name="formatter_value_hint">选项值</string>
+    <string name="formatter_integer_hint">整数范围 %1$d 至 %2$d</string>
+    <string name="formatter_invalid_value">无效值, 请选择允许的值或输入有效内容</string>
+    <string name="formatter_force_wrap">强制换行</string>
+    <string name="formatter_wrap_style">换行方式</string>
+    <string name="formatter_indent_style">对齐方式</string>
+    <string name="formatter_raw_alignment">手动输入对齐编码</string>
+    <string name="formatter_raw_alignment_hint">JDT 对齐编码</string>
+    <string name="formatter_yes">是</string>
+    <string name="formatter_no">否</string>
+    <string name="formatter_insert">插入</string>
+    <string name="formatter_do_not_insert">不插入</string>
+    <string name="formatter_wrap_none">不换行</string>
+    <string name="formatter_wrap_compact">紧凑换行</string>
+    <string name="formatter_wrap_compact_first">紧凑换行 首项换行</string>
+    <string name="formatter_wrap_one_per_line">每行一项</string>
+    <string name="formatter_wrap_next_shifted">后续项换行并缩进</string>
+    <string name="formatter_wrap_next_per_line">后续每行一项</string>
+    <string name="formatter_indent_default">默认缩进</string>
+    <string name="formatter_indent_on_column">按列对齐</string>
+    <string name="formatter_indent_by_one">增加一级缩进</string>
+
+    <!-- 查找/替换 -->
+    <string name="hint_find">查找</string>
+    <string name="hint_replace">替换为</string>
+    <string name="btn_find_next">下一个</string>
+    <string name="btn_find_prev">上一个</string>
+    <string name="btn_replace">替换</string>
+    <string name="btn_replace_all">全部替换</string>
+    <string name="msg_no_match">无匹配: %1$s</string>
+    <string name="msg_replaced_n">已替换 %1$d 处</string>
+
+    <!-- 消息条 -->
+    <string name="msg_syntax_error">语法错误</string>
+    <string name="project_errors_open">查看项目错误</string>
+    <string name="project_errors_expand">展开项目错误列表</string>
+    <string name="project_errors_collapse">收起项目错误列表</string>
+    <string name="project_errors_title">项目错误 · %1$d</string>
+    <string name="project_errors_empty">当前没有发现错误</string>
+    <string name="project_errors_checking">正在检查项目...</string>
+    <string name="project_diagnostics_open">查看项目错误和警告</string>
+    <string name="project_diagnostics_title">项目检查 · %1$d 错误 · %2$d 警告</string>
+    <string name="project_diagnostics_count">%1$d 错误 · %2$d 警告</string>
+    <string name="diagnostics_entry_counts">项目错误和警告 · %1$d 错误 · %2$d 警告</string>
+    <string name="diagnostics_entry_warnings_disabled">项目错误和警告 · %1$d 错误 · 警告已关闭</string>
+    <string name="project_diagnostics_tab_errors">错误 · %1$d</string>
+    <string name="project_diagnostics_tab_warnings">警告 · %1$d</string>
+    <string name="project_warnings_count">%1$d 个警告</string>
+    <string name="project_warnings_empty">当前没有发现重要警告</string>
+    <string name="project_warnings_disabled">警告检查已关闭，可在设置中开启</string>
+    <string name="project_diagnostics_empty">当前没有发现错误或重要警告</string>
+    <string name="project_diagnostics_failed">项目检查失败：%1$s</string>
+    <string name="project_diagnostics_source_unavailable">项目源码目录不可用</string>
+    <string name="diagnostics_checking">正在检查...</string>
+    <string name="diagnostics_failed">检查失败</string>
+    <string name="diagnostics_failed_retry">检查失败 · 点此重试</string>
+    <string name="diagnostics_warnings">%1$d 个警告 · 查看详情</string>
+    <string name="diagnostic_warning">警告</string>
+    <string name="diagnostic_error">错误</string>
+    <string name="project_errors_location">%1$s · 第 %2$d 行</string>
+    <string name="project_errors_project">项目</string>
+    <string name="project_errors_count">%1$d 个错误</string>
+    <string name="project_errors_line">%1$d 行</string>
+    <string name="project_errors_line_column">%1$d 行 %2$d 列</string>
+    <string name="project_errors_line_column_short">%1$d:%2$d</string>
+    <string name="project_errors_no_location">无位置</string>
+    <string name="symbol_usages_title">用法 · %1$d</string>
+    <string name="symbol_usages_count">%1$d 处用法</string>
+    <string name="symbol_usages_expand">展开用法列表</string>
+    <string name="symbol_usages_collapse">收起用法列表</string>
+    <string name="symbol_usages_empty">没有找到用法</string>
+    <string name="symbol_usages_location">%1$d:%2$d</string>
+    <string name="symbol_locations_count">%1$d 处位置</string>
+    <string name="symbol_current_file">当前文件</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_find_show">查找</string>
+    <string name="menu_format">格式化代码</string>
+    <string name="menu_cleanup_imports">清理 import</string>
+    <string name="cleanup_imports_unchanged">无需清理 import</string>
+    <string name="cleanup_imports_done">已清理 import</string>
+    <string name="cleanup_imports_failed">清理 import 失败</string>
+
+    <!-- 文件树 -->
+    <string name="file_tree_panel">文件树</string>
+    <string name="tree_empty">这个项目还没有文件</string>
+    <string name="tree_refresh">刷新</string>
+    <string name="tree_pull_refresh">下拉刷新</string>
+    <string name="tree_release_refresh">松开刷新</string>
+    <string name="tree_refreshing">正在刷新</string>
+    <string name="tree_menu_new_file">新建文件</string>
+    <string name="tree_menu_new_dir">新建文件夹</string>
+    <string name="tree_menu_rename">重命名</string>
+    <string name="tree_menu_copy_path">复制文件路径</string>
+    <string name="tree_path_copied">已复制文件地址</string>
+    <string name="tree_menu_delete">删除</string>
+
+    <!-- 对话框 / 提示 -->
+    <string name="dlg_new_file">新建文件</string>
+    <string name="dlg_new_dir">新建文件夹</string>
+    <string name="dlg_rename">重命名</string>
+    <string name="dlg_delete">删除</string>
+    <string name="dlg_delete_confirm">确定删除 %1$s%2$s ?</string>
+    <string name="dlg_delete_with_content"> (含其内容)</string>
+    <string name="hint_file_name">文件名(如 Main.java)</string>
+    <string name="hint_dir_name">文件夹名</string>
+    <string name="action_create">创建</string>
+    <string name="action_ok">确定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_reset_default">恢复默认</string>
+    <string name="action_delete">删除</string>
+    <string name="action_close">关闭</string>
+    <!-- 控制台(点运行后跳到这里编译 -> dex -> 运行, 输出实时打印) -->
+    <string name="console_title">控制台 · %1$s</string>
+    <string name="console_stop">停止</string>
+    <string name="console_exit_title">退出运行控制台</string>
+    <string name="console_exit_running">程序仍在运行 可最小化控制台或终止后退出</string>
+    <string name="console_stop_and_exit">终止并退出</string>
+    <string name="console_prompt">&#62; </string>
+    <string name="set_quick_keys">快捷插入键</string>
+    <string name="dlg_quick_keys">快捷插入键</string>
+    <string name="dlg_quick_keys_msg">Tab 固定为首项, 仅配置其余按键, 按空格分隔, 留空恢复默认</string>
+    <string name="quick_keys_expand">展开全部快捷符号</string>
+    <string name="quick_keys_collapse">收起快捷符号</string>
+    <string name="console_input_hint">在这里输入, 回车发送</string>
+            <string name="console_title_short">控制台</string>
+    <string name="console_project">项目: %1$s</string>
+    <string name="console_src">源码目录: %1$s</string>
+    <string name="console_deps">依赖 jar: %1$d 个</string>
+    <string name="console_compiling">编译中...</string>
+    <string name="console_no_src">源码目录不存在: %1$s</string>
+    <string name="run_no_classes">没有编译产物(请从编辑器点「运行」)</string>
+    <string name="run_previous_busy">上一轮运行正在结束，请稍后再运行</string>
+    <string name="run_preparation_expired">运行准备已失效，请从编辑器重新运行</string>
+    <string name="console_status_compile">编译中...</string>
+    <string name="console_status_dex">准备运行环境...</string>
+        <string name="run_errors_title">代码有错误</string>
+    <string name="run_errors_msg">有 %1$d 个错误，先修好再运行
+
+%2$s</string>
+    <string name="run_errors_more">还有 %1$d 个</string>
+    <string name="run_no_main_title">没有可运行的入口</string>
+    <string name="run_no_main_msg">这个项目里没有找到 main 方法</string>
+    <string name="run_pick_main_title">选择入口类</string>
+    <string name="project_main_scanning">查找入口类…</string>
+    <string name="project_libraries_scanning">分析项目依赖…</string>
+    <string name="project_main_changed">入口类或项目内容已更改，请重新运行或打包</string>
+    <string name="run_failed_title">运行失败</string>
+    <string name="run_failed_msg">%1$s</string>
+    <string name="run_crash_title">运行链路异常</string>
+    <string name="pack_title">打包</string>
+    <string name="pack_stage_compile">编译中 ..</string>
+    <string name="pack_stage_merge">合并依赖...</string>
+    <string name="pack_stage_write">写入 jar...</string>
+    <string name="pack_done_title">打包完成</string>
+    <string name="copy_jdk_command">复制启动命令</string>
+    <string name="jdk_command_copied">已复制 OpenJDK 启动命令</string>
+    <string name="pack_done_msg">%1$s</string>
+    <string name="pack_failed_title">打包失败</string>
+    <string name="pack_failed_msg">%1$s</string>
+        <string name="action_save">保存</string>
+    <string name="err_name_empty">名字不能为空</string>
+    <string name="err_name_slash">名称不能以点开头或包含非法字符</string>
+    <string name="err_name_exists">已存在同名项, 换个名字</string>
+    <string name="err_create">创建失败: %1$s</string>
+    <string name="err_rename">重命名失败(可能已存在同名项)</string>
+    <string name="err_delete">删除失败</string>
+    <string name="save_failed_title">保存失败</string>
+    <string name="err_save">保存失败: %1$s</string>
+    <string name="err_open">打开失败: %1$s</string>
+    <string name="err_binary">不支持打开该文件: %1$s</string>
+    <string name="toast_saved">已保存 %1$s</string>
+    <string name="toast_saved_all">已保存 %1$d 个文件</string>
+    <string name="toast_saved_partial">已保存 %1$d 个, 失败 %2$d 个</string>
+    <string name="toast_nothing_to_save">没有需要保存的修改</string>
+    <string name="toast_copied">已复制 %1$s</string>
+    <string name="toast_copy_failed">复制失败</string>
+    <string name="config_applied">配置已生效</string>
+    <string name="config_selected">配置已读取，返回编辑器后生效</string>
+    <string name="config_failed">无法解析这个配置文件</string>
+    <string name="config_read_failed">无法读取这个配置文件</string>
+    <string name="config_too_large">配置文件不能超过 256 KB</string>
+    <string name="picker_failed">无法打开文件选择器</string>
+    <string name="editor_empty_title">未打开文件</string>
+    <string name="empty_no_project_title">当前未打开项目</string>
+    <string name="empty_no_project_hint">点击右上角菜单 打开项目 或 创建项目</string>
+    <string name="editor_empty_hint">点击悬浮文件树按钮打开项目文件</string>
+    <string name="toast_no_open_file">当前无打开文件</string>
+    <string name="untitled">未命名</string>
+    <string name="tab_menu_close">关闭</string>
+    <string name="tab_menu_save">保存</string>
+    <string name="sidebar_resize_files">调整文件侧栏宽度</string>
+    <string name="sidebar_resize_database">调整数据库侧栏宽度</string>
+    <string name="tab_menu_close_others">关闭其它标签</string>
+    <string name="tab_menu_close_all">关闭全部标签</string>
+    <string name="dlg_close_tabs_title">有 %1$d 个文件未保存</string>
+    <string name="dlg_close_tabs_msg">关闭前保存这些文件吗？</string>
+    <string name="menu_new_project">创建项目</string>
+    <string name="new_project_name_hint">项目名</string>
+    <string name="new_project_exists">同名项目已存在，换个名字吧</string>
+    <string name="new_project_failed">创建项目失败</string>
+    <string name="new_project_failed_msg">在 %1$s 下建目录/写文件失败，检查存储权限与剩余空间</string>
+    <string name="close_project_failed">有文件没能保存，项目没有关闭</string>
+    <string name="dlg_close_tab_title">未保存: %1$s</string>
+    <string name="dlg_close_tab_msg">关闭前保存吗?</string>
+    <string name="action_discard">不保存</string>
+    <string name="crash_report_title">上次运行异常</string>
+    <string name="crash_copy">复制错误</string>
+    <string name="crash_copied">错误信息已复制</string>
+    <string name="tab_menu_left">左移</string>
+    <string name="tab_menu_right">右移</string>
+    <string name="tab_menu_pin">置顶</string>
+    <string name="tab_menu_unpin">取消置顶</string>
+
+    <string name="project_error_group_expand">展开 ▸</string>
+    <string name="project_error_group_collapse">收起 ▾</string>
+    <string name="external_file_changed_title">文件已被外部修改</string>
+    <string name="external_file_changed_message">%1$s\n保留编辑会将编辑器中的内容写回文件，重新读取会使用磁盘内容。</string>
+    <string name="external_file_changed_dirty_message">%1$s\n保留编辑会保留未保存的内容。重新读取会放弃这些编辑并载入磁盘内容。</string>
+    <string name="external_file_keep_edits">保留编辑</string>
+    <string name="external_file_reload">重新读取</string>
+    <string name="external_file_deleted_title">文件已被外部删除</string>
+    <string name="external_file_deleted_message">%1$s\n舍弃文件会关闭标签页，保留文件会留下编辑器中的内容，后续保存时重新创建文件</string>
+    <string name="external_file_discard_file">舍弃文件</string>
+    <string name="external_file_keep_file">保留文件</string>
+    <string name="external_file_read_failed_title">无法读取文件</string>
+    <string name="external_file_read_failed">%1$s\n%2$s\n编辑器中的内容尚未更改</string>
+    <string name="external_file_retry">重试读取</string>
+    <string name="external_file_refresh_pending">请先处理外部文件变更</string>
+    <string name="completion_settings_title">代码补全配置</string>
+    <string name="completion_engine">补全引擎</string>
+    <string-array name="completion_engines">
+        <item>官方 JDT</item>
+        <item>自研</item>
+    </string-array>
+    <string name="completion_match_mode">匹配方式</string>
+    <string name="completion_auto_import">自动导入类型</string>
+    <string-array name="completion_match_modes">
+        <item>前缀匹配</item>
+        <item>子串匹配</item>
+        <item>驼峰匹配</item>
+        <item>智能匹配</item>
+    </string-array>
+    <string name="method_usage_count">%1$d 次使用</string>
+    <string name="method_usage_at_least">至少 %1$d 次使用</string>
+    <string name="method_usage_pending">正在分析用法…</string>
+    <string name="method_usage_unknown">用法未确定</string>
+</resources>

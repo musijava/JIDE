@@ -1,0 +1,50 @@
+This software includes code from IntelliJ IDEA
+Copyright (C) JetBrains s.r.o.
+https://www.jetbrains.com/idea/
+
+JIDE completion icons
+=====================
+
+The class, method, field and static-member overlay icons are adapted from
+JetBrains/intellij-community,
+platform/icons/src/nodes/{class,method,field,staticMark}.svg, pinned to commit:
+2f70414c39002f494bba2cf72fb89f58e7231458
+
+Copyright 2000-2021 JetBrains s.r.o.
+Licensed under the Apache License, Version 2.0; see jetbrains-icons-APACHE-2.0.txt.
+
+Source URLs:
+https://github.com/JetBrains/intellij-community/blob/2f70414c39002f494bba2cf72fb89f58e7231458/platform/icons/src/nodes/class.svg
+https://github.com/JetBrains/intellij-community/blob/2f70414c39002f494bba2cf72fb89f58e7231458/platform/icons/src/nodes/method.svg
+https://github.com/JetBrains/intellij-community/blob/2f70414c39002f494bba2cf72fb89f58e7231458/platform/icons/src/nodes/field.svg
+https://github.com/JetBrains/intellij-community/blob/2f70414c39002f494bba2cf72fb89f58e7231458/platform/icons/src/nodes/staticMark.svg
+
+Modifications for JIDE:
+- Converted SVG paths and translations to Android VectorDrawable XML, retaining
+  the original 16 x 16 viewport, light colors and path geometry.
+- Dark variants use the same geometry, with backing opacity increased from
+  0.60 to 0.85 and letter opacity from 0.70 to 0.90 for contrast. These variants
+  are JIDE adaptations, not upstream dark assets.
+- Static method and field variants layer the original staticMark.svg path and
+  color over the corresponding member icon at its original 16 x 16 coordinates.
+  Both themes retain that overlay; their base icons use the opacity adaptation
+  described above. The standalone nodes/static.svg is not used as a modifier.
+- The variable (v) and keyword (k) letters and their colors are original JIDE
+  artwork, using the circular backing geometry from the upstream class icon.
+  They are not represented as official JetBrains variable or keyword icons.
+
+Files:
+- src/res/drawable/ic_completion_class.xml
+- src/res/drawable/ic_completion_class_dark.xml
+- src/res/drawable/ic_completion_method.xml
+- src/res/drawable/ic_completion_method_dark.xml
+- src/res/drawable/ic_completion_method_static.xml
+- src/res/drawable/ic_completion_method_static_dark.xml
+- src/res/drawable/ic_completion_field.xml
+- src/res/drawable/ic_completion_field_dark.xml
+- src/res/drawable/ic_completion_field_static.xml
+- src/res/drawable/ic_completion_field_static_dark.xml
+- src/res/drawable/ic_completion_variable.xml
+- src/res/drawable/ic_completion_variable_dark.xml
+- src/res/drawable/ic_completion_keyword.xml
+- src/res/drawable/ic_completion_keyword_dark.xml

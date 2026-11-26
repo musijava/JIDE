@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/database_structure_root" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:orientation="vertical"
+    android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp" android:orientation="horizontal" android:gravity="top">
+        <TextView android:id="@+id/database_structure_title" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:minHeight="0dp" android:padding="0dp"
+            android:gravity="top|start" android:textSize="15sp" android:textStyle="bold"
+            android:singleLine="true" android:ellipsize="middle" />
+        <ImageView android:id="@+id/database_structure_icon" android:layout_width="18dp"
+            android:layout_height="18dp" android:layout_marginStart="8dp" android:src="@drawable/ic_database_workspace_object"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+    <com.jide.app.ui.AnimatedTabBar android:id="@+id/database_structure_tabs"
+        android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="vertical">
+            <TextView android:id="@+id/database_structure_columns" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center" android:textSize="12sp" android:textStyle="bold" android:text="@string/database_structure_columns"
+                android:background="?android:attr/selectableItemBackground" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="vertical">
+            <TextView android:id="@+id/database_structure_keys" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center" android:textSize="12sp" android:textStyle="bold" android:text="@string/database_structure_keys"
+                android:background="?android:attr/selectableItemBackground" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="vertical">
+            <TextView android:id="@+id/database_structure_indexes" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center" android:textSize="12sp" android:textStyle="bold" android:text="@string/database_structure_indexes"
+                android:background="?android:attr/selectableItemBackground" />
+        </LinearLayout>
+    </com.jide.app.ui.AnimatedTabBar>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="32dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/database_structure_add" style="@style/DatabaseStructureAction"
+            android:src="@drawable/ic_database_table_add" android:contentDescription="@string/database_structure_add" />
+        <ImageButton android:id="@+id/database_structure_remove" style="@style/DatabaseStructureAction"
+            android:src="@drawable/ic_database_table_delete" android:contentDescription="@string/database_structure_drop_field" />
+        <ImageButton android:id="@+id/database_structure_revert" style="@style/DatabaseStructureAction"
+            android:src="@drawable/ic_database_table_revert" android:contentDescription="@string/database_table_revert" />
+        <ImageButton android:id="@+id/database_structure_redo" style="@style/DatabaseStructureAction"
+            android:src="@drawable/ic_database_table_redo" android:contentDescription="@string/database_table_redo" />
+        <ImageButton android:id="@+id/database_structure_edit" style="@style/DatabaseStructureAction"
+            android:src="@drawable/ic_database_workspace_properties" android:contentDescription="@string/database_structure_edit_field" />
+        <ImageButton android:id="@+id/database_structure_reload" style="@style/DatabaseStructureAction"
+            android:src="@drawable/ic_refresh" android:contentDescription="@string/database_structure_reload" />
+        <TextView android:id="@+id/database_structure_hint" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="end|center_vertical" android:textSize="10sp"
+            android:text="@string/database_structure_edit_hint" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:id="@+id/database_structure_body" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <FrameLayout android:id="@+id/database_structure_grid" android:layout_width="match_parent" android:layout_height="218dp">
+                <com.jide.app.ui.DatabaseResultScrollView android:id="@+id/database_structure_scroll"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:paddingRight="12dp" android:clipToPadding="false"
+                    android:scrollbars="none" android:overScrollMode="never" android:fillViewport="true">
+                    <LinearLayout android:id="@+id/database_structure_grid_columns" android:layout_width="wrap_content" android:layout_height="match_parent" android:orientation="vertical">
+                        <LinearLayout android:id="@+id/database_structure_heading" android:layout_width="match_parent"
+                            android:layout_height="26dp" android:orientation="horizontal">
+                            <TextView style="@style/DatabaseStructureHeading" android:layout_width="wrap_content"
+                                android:text="@string/database_structure_name" />
+                            <TextView style="@style/DatabaseStructureHeading" android:layout_width="wrap_content"
+                                android:text="@string/database_structure_type" />
+                            <TextView style="@style/DatabaseStructureHeading" android:layout_width="wrap_content"
+                                android:text="@string/database_structure_attributes" />
+                        </LinearLayout>
+                        <ListView android:id="@+id/database_structure_fields" android:layout_width="match_parent"
+                            android:layout_height="0dp" android:layout_weight="1" android:dividerHeight="1dp" android:scrollbars="none"
+                            android:paddingBottom="12dp" android:clipToPadding="false"
+                            android:choiceMode="singleChoice" />
+                    </LinearLayout>
+                </com.jide.app.ui.DatabaseResultScrollView>
+                <com.jide.app.ui.DatabaseResultScrollbars android:id="@+id/database_structure_scrollbars"
+                    android:layout_width="match_parent" android:layout_height="match_parent" />
+            </FrameLayout>
+            <TextView android:id="@+id/database_structure_preview_heading" android:layout_width="match_parent"
+                android:layout_height="28dp" android:gravity="center_vertical" android:textSize="12sp"
+                android:textStyle="bold" android:text="@string/database_structure_sql_preview" />
+            <ScrollView android:id="@+id/database_structure_preview_scroll" android:layout_width="match_parent"
+                android:layout_height="94dp" android:fillViewport="true">
+                <TextView android:id="@+id/database_structure_sql" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:fontFamily="monospace" android:textSize="11sp"
+                    android:textIsSelectable="true" android:padding="8dp" />
+            </ScrollView>
+        </LinearLayout>
+        <ProgressBar android:id="@+id/database_structure_loading" android:layout_width="24dp"
+            android:layout_height="24dp" android:layout_gravity="center"
+            android:indeterminateDrawable="@drawable/database_table_loading_ring"
+            android:contentDescription="@string/database_loading" />
+    </FrameLayout>
+</LinearLayout>

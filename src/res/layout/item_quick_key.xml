@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快捷插入栏里的一个键: 结构/样式在 XML, 栏按配置的键表逐个充气(和文件树的行、标签胶囊同一套做法) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/QuickKey"
+    android:layout_width="@dimen/key_width"
+    android:layout_height="@dimen/key_height" />

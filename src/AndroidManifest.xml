@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.jide.app">
+
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28" />
+ <uses-permission android:name="android.permission.INTERNET" />
+   
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <application
+        android:name=".JideApplication"
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_app"
+        android:roundIcon="@drawable/ic_app"
+        android:allowBackup="false"
+        android:theme="@style/AppTheme"
+            android:usesCleartextTraffic="true">
+    <!-- 设置界面: 从三点菜单进入, 不需要被外部拉起 -->
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:label="@string/action_settings"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.FormatterSettingsActivity"
+            android:exported="false"
+            android:label="@string/formatter_settings_title"
+            android:parentActivityName=".ui.SettingsActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name=".ui.CompletionSettingsActivity"
+            android:exported="false"
+            android:label="@string/completion_settings_title"
+            android:parentActivityName=".ui.SettingsActivity"
+            android:theme="@style/AppTheme"
+            android:configChanges="orientation|screenSize" />
+        <activity
+            android:name=".ui.InlineCompletionSettingsActivity"
+            android:exported="false"
+            android:label="@string/inline_settings_title"
+            android:parentActivityName=".ui.SettingsActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name=".ui.DatabaseActivity"
+            android:exported="false"
+            android:label="@string/database_title"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <!--
+          adjustResize: 键盘顶起窗口时编辑器跟着缩(不遮挡光标行)。
+          stateHidden: **进入界面时不自动弹键盘** —— 一进来就恢复会话(标签/光标/滚动)时,
+          编辑器已持有输入焦点, 系统会"贴心"地把输入法弹出来; stateHidden 正是声明
+          "进界面时保持隐藏"(只影响进入那一下, 之后点编辑器/查找框照常弹出, 见 handleTapUp)。
+        -->
+        <!-- 控制台: 点运行时跳到这里跑(编译 -> dex -> 运行, 输出实时打印), 只从主界面进 -->
+        <activity
+            android:name=".ui.ConsoleActivity"
+            android:exported="false"
+            android:label="@string/console_title_short"
+            android:parentActivityName=".ui.MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <!-- 每次Java程序在独立进程运行，终止/退出不影响编辑器。仅本应用绑定，不自动重启。 -->
+        <service
+            android:name=".toolchain.ProgramRuntimeService"
+            android:exported="false"
+            android:process=":runner" />
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/AppLaunchThemeDark"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,46 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/database_workspace_root" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical">
+    <TextView android:id="@+id/database_workspace_title" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:paddingTop="10dp" android:paddingBottom="10dp" android:includeFontPadding="true"
+        android:text="@string/database_workspace_title" android:textSize="14sp" android:textStyle="bold" />
+    <View android:id="@+id/database_workspace_divider" android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/database_table_border" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="32dp" android:layout_marginTop="2dp" android:layout_marginBottom="2dp"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp">
+        <ImageButton android:id="@+id/database_workspace_add" android:layout_width="32dp" android:layout_height="32dp"
+            android:padding="7dp" android:background="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_database_workspace_add" android:contentDescription="@string/database_add" />
+        <ImageButton android:id="@+id/database_workspace_collapse_all" android:layout_width="32dp" android:layout_height="32dp"
+            android:padding="7dp" android:background="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_tree_collapse_all" android:contentDescription="@string/tree_collapse_all" />
+        <ImageButton android:id="@+id/database_workspace_refresh" android:layout_width="32dp" android:layout_height="32dp"
+            android:padding="7dp" android:background="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_refresh" android:contentDescription="@string/database_refresh" />
+        <ImageButton android:id="@+id/database_workspace_sql" android:layout_width="32dp" android:layout_height="32dp"
+            android:padding="7dp" android:background="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_database_workspace_sql" android:contentDescription="@string/database_workspace_console" />
+        <ImageButton android:id="@+id/database_workspace_properties" android:layout_width="32dp" android:layout_height="32dp"
+            android:padding="7dp" android:background="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_database_workspace_properties" android:contentDescription="@string/database_workspace_properties" />
+    </LinearLayout>
+    <View android:id="@+id/database_workspace_actions_divider" android:layout_width="match_parent"
+        android:layout_height="1dp" android:background="@color/database_table_border"
+        android:importantForAccessibility="no" />
+    <TextView android:id="@+id/database_workspace_status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:visibility="gone" android:importantForAccessibility="no" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <com.jide.app.ui.DatabaseTreeListView android:id="@+id/database_workspace_tree"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:paddingBottom="4dp" android:scrollbars="none"
+            android:divider="@null" />
+        <TextView android:id="@+id/database_workspace_empty" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:gravity="center" android:padding="12dp"
+            android:text="@string/database_workspace_no_sources" android:textSize="12sp"
+            android:textColor="@color/database_table_muted" android:visibility="gone"
+            android:clickable="false" android:focusable="false" />
+    </FrameLayout>
+</LinearLayout>

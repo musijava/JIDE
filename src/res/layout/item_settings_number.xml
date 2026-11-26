@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/setting_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:background="@color/settings_row_bg"
+    android:paddingLeft="@dimen/settings_pad_h"
+    android:paddingRight="@dimen/settings_pad_h"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/setting_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/settings_title_text"
+            android:textColor="@color/settings_title" />
+
+        <TextView
+            android:id="@+id/setting_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/settings_desc_text"
+            android:textColor="@color/settings_desc"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/setting_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:minWidth="48dp"
+        android:minHeight="40dp"
+        android:gravity="right|center_vertical"
+        android:textSize="@dimen/settings_title_text"
+        android:textColor="@color/accent" />
+
+    <ImageView
+        android:id="@+id/setting_edit"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginLeft="6dp"
+        android:src="@drawable/ic_settings_edit"
+        android:importantForAccessibility="no" />
+</LinearLayout>

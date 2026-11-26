@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compact IDEA find toolbar with a flexible inline replacement row. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/find_wrap" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_search_panel"
+    android:visibility="gone"
+    android:layout_marginStart="@dimen/tab_bar_content_inset"
+    android:layout_marginEnd="@dimen/tab_bar_content_inset"
+    android:layout_marginTop="0dp"
+    android:layout_marginBottom="@dimen/search_panel_margin"
+    android:paddingStart="@dimen/search_panel_padding"
+    android:paddingEnd="@dimen/search_panel_padding"
+    android:paddingTop="@dimen/search_panel_padding_vertical"
+    android:paddingBottom="@dimen/search_panel_padding_vertical"
+    android:clickable="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:id="@+id/find_fields">
+        <com.jide.app.ui.SearchToolbarRow
+            android:id="@+id/find_row" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingTop="@dimen/search_field_inset"
+            android:paddingBottom="0dp">
+            <ImageButton
+                android:id="@+id/replace_toggle"
+                style="@style/SearchCompactIconButton"
+                android:src="@drawable/ic_search_expand"
+                android:contentDescription="@string/search_expand_replace" />
+            <LinearLayout
+                android:id="@+id/find_field_box"
+                style="@style/SearchFieldBox">
+                <EditText
+                    android:id="@+id/find_input"
+                    style="@style/SearchField"
+                    android:hint="@string/hint_find" />
+                <ImageButton
+                    android:id="@+id/find_history"
+                    style="@style/SearchHistoryButton"
+                    android:contentDescription="@string/search_find_history" />
+            </LinearLayout>
+            <CheckBox
+                android:id="@+id/find_case"
+                style="@style/SearchOption"
+                android:text="@string/search_case_symbol"
+                android:contentDescription="@string/search_case_sensitive" />
+            <CheckBox
+                android:id="@+id/find_word"
+                style="@style/SearchOption"
+                android:text="@string/search_word_symbol"
+                android:contentDescription="@string/search_whole_word" />
+            <CheckBox
+                android:id="@+id/find_regex"
+                style="@style/SearchOption"
+                android:text="@string/search_regex_symbol"
+                android:contentDescription="@string/search_regex" />
+            <TextView
+                android:id="@+id/find_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:minWidth="@dimen/search_count_min_width"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:gravity="center_vertical|end"
+                android:textSize="12sp"
+                android:singleLine="true"
+                android:includeFontPadding="false"
+                android:textColor="@color/input_text"
+                android:accessibilityLiveRegion="polite"
+                android:minHeight="@dimen/search_control_size"
+                android:maxWidth="@dimen/search_count_max_width"
+                android:ellipsize="end" />
+            <ImageButton
+                android:id="@+id/btn_find_prev"
+                style="@style/SearchIconButton"
+                android:src="@drawable/ic_search_previous"
+                android:contentDescription="@string/btn_find_prev" />
+            <ImageButton
+                android:id="@+id/btn_find_next"
+                style="@style/SearchIconButton"
+                android:src="@drawable/ic_search_next"
+                android:contentDescription="@string/btn_find_next" />
+            <ImageButton
+                android:id="@+id/btn_find_close"
+                style="@style/SearchCompactIconButton"
+                android:src="@drawable/ic_search_close"
+                android:contentDescription="@string/search_close" />
+        </com.jide.app.ui.SearchToolbarRow>
+        <LinearLayout
+            android:id="@+id/replace_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/search_row_gap"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="@dimen/search_field_inset"
+            android:visibility="gone"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:baselineAligned="false">
+            <View android:id="@+id/replace_gutter" android:layout_width="@dimen/search_compact_control_size" android:layout_height="1dp"
+                android:layout_marginEnd="@dimen/search_expand_gap"
+                android:importantForAccessibility="no" />
+            <LinearLayout
+                android:id="@+id/replace_field_box"
+                style="@style/SearchFieldBox" android:layout_width="0dp" android:layout_weight="1" android:layout_height="@dimen/search_field_content_height">
+                <EditText
+                    android:id="@+id/repl_input"
+                    style="@style/SearchField"
+                    android:hint="@string/hint_replace" />
+                <ImageButton
+                    android:id="@+id/replace_history"
+                    style="@style/SearchHistoryButton"
+                    android:contentDescription="@string/search_replace_history" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/btn_replace"
+                style="@style/SearchAction"
+                android:text="@string/btn_replace" android:layout_marginStart="@dimen/search_control_gap" />
+            <TextView
+                android:id="@+id/btn_replace_all"
+                style="@style/SearchAction"
+                android:text="@string/btn_replace_all"
+                android:enabled="false"
+                android:alpha="0.4" android:layout_marginStart="@dimen/search_control_gap" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

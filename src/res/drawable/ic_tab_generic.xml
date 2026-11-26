@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="14dp" android:height="14dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="@color/ide_tab_generic" android:strokeWidth="1.5"
+        android:strokeLineJoin="round" android:fillColor="@color/ide_tab_generic_background"
+        android:pathData="M6,2.6 H13.6 L18,7 V21.4 H6 Z" />
+    <path android:strokeColor="@color/ide_tab_generic" android:strokeWidth="1.5"
+        android:strokeLineJoin="round" android:fillColor="@color/ide_tab_generic_background"
+        android:pathData="M13.6,2.6 L18,7 H13.6 Z" />
+    <path android:fillColor="@color/ide_tab_generic"
+        android:pathData="M8.6,10.4 H15.4 V11.8 H8.6 Z M8.6,13.2 H15.4 V14.6 H8.6 Z M8.6,16 H12.4 V17.4 H8.6 Z" />
+</vector>

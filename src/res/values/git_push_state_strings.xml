@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="git_push_no_commits">没有待推送的提交</string>
+</resources>

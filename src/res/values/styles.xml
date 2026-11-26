@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 固定窗口承载底部面板；拖动只更新面板位置，不改变 Window 的尺寸。 -->
+    <style name="ProjectErrorsDialogTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.32</item>
+        <item name="android:windowSoftInputMode">stateUnchanged|adjustResize</item>
+    </style>
+    <!-- The dialog's native navigation/IME appearance must also start in the selected theme. -->
+    <style name="ProjectErrorsDialogThemeDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.32</item>
+        <item name="android:windowSoftInputMode">stateUnchanged|adjustResize</item>
+        <item name="android:colorBackground">@color/database_table_surface_dark</item>
+        <item name="android:navigationBarColor">@color/database_table_surface_dark</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <!--
+      ⚠️ 样式名**不要用点号**做"分组": Android 会把 `A.B` 当成"继承 A"(隐式 parent)。
+      事故(真机两次反馈都源于它): `TabChip.Title`/`TabChip.Close` 隐式继承了 `TabChip` 的背景,
+      浅色下与 chip 同色看不出来, 深色下 chip 变深而子控件继承的仍是浅色那份 ——
+      表现为"文件名和叉号分别单独圆角"; `TreeRow.Name` 继承 `TreeRow` 的按下底色,
+      表现为"名字那一块按下去比别处重"。需要继承就写 **显式 parent**。
+    -->
+    <!-- 应用主题: 只保留"窗口背景", 其余界面全部由 layout/drawable 描述 -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:buttonStyle">@style/AppRoundedButton</item>
+        <item name="android:editTextStyle">@style/AppRoundedInput</item>
+        <item name="android:alertDialogTheme">@style/AppDialogTheme</item>
+        <item name="android:checkboxStyle">@style/AppDialogCheckBox</item>
+        <item name="android:radioButtonStyle">@style/AppDialogRadioButton</item>
+        <item name="android:windowBackground">@color/window_bg</item>
+        <item name="android:imageButtonStyle">@style/AppIconButton</item>
+    </style>
+
+    <!-- The editor launch window shares the transparent navigation area used at runtime. -->
+    <style name="AppLaunchTheme" parent="AppTheme">
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@color/toolbar_bg_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="AppLaunchThemeDark" parent="AppThemeDark">
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">@color/toolbar_bg_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!--
+      深色应用主题: 用于 1) 框架对话框(AlertDialog) 的 ContextThemeWrapper;
+      2) 平台 Toolbar 的 popupTheme。运行时换主题不必重建 Activity ——
+      框架的弹窗/对话框底色文字色都来自 context 主题, 所以用"包一层主题"的方式适配深色。
+    -->
+    <style name="AppThemeDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:buttonStyle">@style/AppRoundedButtonDark</item>
+        <item name="android:editTextStyle">@style/AppRoundedInputDark</item>
+        <item name="android:alertDialogTheme">@style/AppDialogThemeDark</item>
+        <item name="android:checkboxStyle">@style/AppDialogCheckBoxDark</item>
+        <item name="android:radioButtonStyle">@style/AppDialogRadioButtonDark</item>
+        <item name="android:windowBackground">@color/window_bg_dark</item>
+        <item name="android:colorBackground">@color/panel_bg_dark</item>
+        <item name="android:textColorPrimary">@color/settings_title_dark</item>
+        <item name="android:textColorSecondary">@color/settings_desc_dark</item>
+        <item name="android:imageButtonStyle">@style/AppIconButtonDark</item>
+    </style>
+    <style name="AppRoundedButton" parent="@android:style/Widget.Material.Light.Button">
+        <item name="android:background">@drawable/bg_app_dialog_button</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="AppRoundedButtonDark" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/bg_app_dialog_button_dark</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="AppRoundedInput" parent="@android:style/Widget.Material.Light.EditText">
+        <item name="android:minHeight">34dp</item>
+        <item name="android:paddingLeft">8dp</item><item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">4dp</item><item name="android:paddingBottom">4dp</item>
+        <item name="android:background">@drawable/bg_app_dialog_input</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="AppRoundedInputDark" parent="@android:style/Widget.Material.EditText">
+        <item name="android:minHeight">34dp</item>
+        <item name="android:paddingLeft">8dp</item><item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">4dp</item><item name="android:paddingBottom">4dp</item>
+        <item name="android:background">@drawable/bg_app_dialog_input_dark</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="AppIconButton" parent="@android:style/Widget.Material.Light.ImageButton">
+        <item name="android:background">@drawable/bg_icon_button</item>
+    </style>
+    <style name="AppIconButtonDark" parent="@android:style/Widget.Material.ImageButton">
+        <item name="android:background">@drawable/bg_icon_button_dark</item>
+    </style>
+    <!-- 兼容旧名(工具栏 popupTheme 用) -->
+    <style name="PopupThemeDark" parent="AppThemeDark" />
+
+    <!-- 公开 Toolbar API 使用的标题外观；不改导航与标题的现有留白。 -->
+    <style name="ToolbarTitleText" parent="@android:style/TextAppearance.Material.Widget.ActionBar.Title">
+        <item name="android:textSize">@dimen/toolbar_title_text</item>
+    </style>
+
+    <!-- 工具栏按钮(撤销/重做/保存/菜单…): 尺寸、内边距、配色都在这里一处定义 -->
+    <style name="ToolbarButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_toolbar_button</item>
+        <item name="android:paddingLeft">@dimen/toolbar_button_pad_h</item>
+        <item name="android:paddingRight">@dimen/toolbar_button_pad_h</item>
+        <item name="android:paddingTop">@dimen/toolbar_button_pad_v</item>
+        <item name="android:paddingBottom">@dimen/toolbar_button_pad_v</item>
+        <item name="android:textSize">@dimen/toolbar_button_text</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- 行内小按钮(下一个/上一个/替换/全部替换): 显式声明继承(不再靠点号隐式继承) -->
+    <style name="ToolbarButtonSmall" parent="ToolbarButton">
+        <item name="android:textSize">@dimen/toolbar_button_text_small</item>
+        <item name="android:paddingLeft">@dimen/panel_button_pad_h</item>
+        <item name="android:paddingRight">@dimen/panel_button_pad_h</item>
+    </style>
+
+    <!-- 工具条里的图标按钮(查找上一个/下一个/关闭等) -->
+    <style name="ToolbarIconButton">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="FindInput">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingLeft">@dimen/input_pad_h</item>
+        <item name="android:paddingRight">@dimen/input_pad_h</item>
+        <item name="android:paddingTop">@dimen/input_pad_v</item>
+        <item name="android:paddingBottom">@dimen/input_pad_v</item>
+        <item name="android:textSize">@dimen/input_text</item>
+        <item name="android:textColor">@color/input_text</item>
+        <item name="android:textColorHint">@color/input_hint</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="TabChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">26dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+    </style>
+
+    <style name="TabTitleText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingTop">1dp</item>
+        <item name="android:paddingBottom">1dp</item>
+        <item name="android:textSize">@dimen/tab_text</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">middle</item>
+        <item name="android:textColor">@color/tab_inactive_text</item>
+    </style>
+
+    <!-- 文件树一行: 高亮条 + 类型标记 + 名字 -->
+    <style name="TreeRow">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/panel_row_height</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_tree_row</item>
+    </style>
+
+    <!-- 文件名文本: 自身**没有任何背景/阴影**(按下反馈只由整行承担)。
+         这里把 background 显式置空、shadow 归零、并关掉父状态复制 —— 免得任何主题外观
+         在文本控件上画出一块"只有名字这一块更深"的东西。 -->
+    <style name="TreeRowName">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingLeft">7dp</item>
+        <item name="android:paddingRight">2dp</item>
+        <item name="android:textSize">@dimen/panel_row_text</item>
+        <item name="android:textColor">@color/tree_text</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">middle</item>
+        <item name="android:background">@null</item>
+        <item name="android:duplicateParentState">false</item>
+        <item name="android:shadowColor">@android:color/transparent</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">0</item>
+        <item name="android:shadowRadius">0</item>
+    </style>
+
+    <!-- 项目名: 在"文本块"里撑满宽度(权重在外层的横向行上) -->
+    <style name="PanelTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/ToolbarTitleText</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/panel_title</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="PanelSubtitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/panel_subtitle_text</item>
+        <item name="android:textColor">@color/panel_subtitle</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">middle</item>
+    </style>
+
+    <!-- 编辑器底部快捷插入栏里的一个键: 文字键(无边框 + 按下反馈), 宽高与内边距都在 dimens -->
+    <style name="QuickKey">
+        <item name="android:layout_width">@dimen/key_width</item>
+        <item name="android:layout_height">@dimen/key_height</item>
+        <item name="android:minWidth">@dimen/key_min_width</item>
+        <item name="android:paddingLeft">@dimen/key_pad_h</item>
+        <item name="android:paddingRight">@dimen/key_pad_h</item>
+        <item name="android:paddingTop">@dimen/key_pad_v</item>
+        <item name="android:paddingBottom">@dimen/key_pad_v</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_quick_key_ripple</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">@dimen/console_text</item>
+        <item name="android:textColor">@color/icon_light</item>
+        <item name="android:typeface">monospace</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">false</item>
+    </style>
+</resources>

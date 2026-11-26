@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置项: 左侧标题+说明, 右侧控件(开关/数值由各页面自己决定) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:id="@+id/setting_row"
+    android:background="@color/settings_row_bg"
+    android:clickable="false"
+    android:focusable="false"
+    android:paddingLeft="@dimen/settings_pad_h"
+    android:paddingRight="@dimen/settings_pad_h"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/setting_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/settings_title_text"
+            android:textColor="@color/settings_title" />
+
+        <TextView
+            android:id="@+id/setting_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/settings_desc_text"
+            android:textColor="@color/settings_desc"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <Switch
+        android:id="@+id/setting_switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:visibility="gone"
+        android:id="@+id/setting_stepper">
+
+        <TextView
+            android:id="@+id/setting_minus"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:background="@drawable/bg_toolbar_button"
+            android:clickable="true"
+            android:textSize="18sp"
+            android:textColor="@color/accent"
+            android:text="@string/stepper_minus" />
+
+        <TextView
+            android:id="@+id/setting_value"
+            android:layout_width="52dp"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/bg_toolbar_button"
+            android:textSize="@dimen/settings_title_text"
+            android:textColor="@color/accent" />
+
+        <TextView
+            android:id="@+id/setting_plus"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:background="@drawable/bg_toolbar_button"
+            android:clickable="true"
+            android:textSize="18sp"
+            android:textColor="@color/accent"
+            android:text="@string/stepper_plus" />
+    </LinearLayout>
+</LinearLayout>

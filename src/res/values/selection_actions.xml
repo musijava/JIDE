@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="selection_action_select_all">全选</string>
+    <string name="selection_action_copy">复制</string>
+    <string name="selection_action_cut">剪切</string>
+    <string name="selection_action_paste">粘贴</string>
+    <string name="selection_action_delete">删除</string>
+    <string name="selection_action_smart_fix">纠错</string>
+    <string name="selection_action_more">⋮</string>
+    <string name="selection_action_comment">注释</string>
+    <string name="selection_action_uncomment">取消注释</string>
+    <string name="selection_action_definition">转到定义</string>
+    <string name="selection_action_usages">转到用法</string>
+    <string name="symbol_searching">正在查找符号...</string>
+    <string name="symbol_no_source">没有找到可跳转的源码位置</string>
+    <string name="symbol_search_failed">查找失败，请重试</string>
+    <string name="symbol_location">%1$s · 第 %2$d 行，第 %3$d 列</string>
+    <string name="symbol_location_short">第 %1$d 行，第 %2$d 列</string>
+</resources>

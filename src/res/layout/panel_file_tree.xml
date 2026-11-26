@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 文件树浮层；调宽柄由根布局的共用外侧拖柄提供。 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/panel_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_panel">
+
+    <!-- 内层**不再画底色**: 底色只有根一处(深色主题要能整块换掉, 画两份就会露白) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!--
+          头部: 左侧是"项目名 + 路径"两行文本, 右侧全部收起、刷新与菜单图标按钮;
+          按钮与整块**垂直居中对齐**(行 gravity=center_vertical), 而不是只跟项目名那一行对齐。
+        -->
+        <LinearLayout
+            android:id="@+id/panel_header"
+            android:layout_width="match_parent"
+            android:layout_height="?android:attr/actionBarSize"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/panel_header_bg"
+            android:paddingStart="@dimen/panel_pad_h"
+            android:paddingEnd="4dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp">
+
+            <LinearLayout
+                android:id="@+id/panel_header_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView android:id="@+id/panel_title" style="@style/PanelTitle" />
+                <TextView android:id="@+id/panel_subtitle" style="@style/PanelSubtitle" />
+            </LinearLayout>
+
+            <!-- 头部图标按钮: 触摸目标 36dp, 按压反馈复用工具栏 ripple -->
+            <ImageView
+                android:id="@+id/panel_collapse_all"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_icon_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/ic_tree_collapse_all"
+                android:contentDescription="@string/tree_collapse_all" />
+
+            <ImageView
+                android:id="@+id/panel_refresh"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_icon_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/ic_refresh"
+                android:contentDescription="@string/tree_refresh" />
+            <ImageView
+                android:id="@+id/panel_more"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_icon_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/ic_more"
+                android:contentDescription="@string/btn_menu" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/panel_divider_top"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/divider_height"
+            android:background="@color/panel_divider" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.jide.app.ui.FileTreePullRefreshLayout
+                android:id="@+id/panel_pull_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ScrollView
+                    android:id="@+id/panel_scroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fillViewport="true"
+                    android:scrollbars="none">
+
+                    <!-- 名字长的行保留横向滑动；下拉容器只接管顶部向下的手势。 -->
+                    <HorizontalScrollView
+                        android:id="@+id/panel_hscroll"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/panel_rows"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </HorizontalScrollView>
+                </ScrollView>
+            </com.jide.app.ui.FileTreePullRefreshLayout>
+
+            <!-- Internal two-axis overflow thumbs; ordinary row gestures pass through. -->
+            <com.jide.app.ui.FileTreeScrollbarView
+                android:id="@+id/panel_scrollbar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent" />
+        </FrameLayout>
+
+        <!-- 底部不再放"新建文件/新建文件夹"按钮(负责人): 新建入口收到**行的三点菜单**里 -->
+    </LinearLayout>
+
+    <!-- 侧缘分隔线仅覆盖标题区 避免遮住列表贴边的拖动条。 -->
+    <View
+        android:id="@+id/panel_edge"
+        android:layout_width="@dimen/divider_height"
+        android:layout_height="?android:attr/actionBarSize"
+        android:layout_gravity="end"
+        android:background="@color/panel_divider" />
+
+</FrameLayout>

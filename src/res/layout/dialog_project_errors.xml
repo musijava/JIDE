@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/project_errors_host"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:clickable="true">
+
+    <LinearLayout
+        android:id="@+id/project_errors_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@drawable/bg_project_error_sheet"
+        android:clickable="true"
+        android:paddingTop="6dp"
+        android:paddingBottom="5dp">
+
+        <LinearLayout
+            android:id="@+id/project_errors_drag_handle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingBottom="5dp">
+
+            <View
+                android:id="@+id/project_errors_grip"
+                android:layout_width="36dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/bg_project_error_grip" />
+
+            <TextView
+                android:id="@+id/project_errors_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:text="@string/project_errors_title" />
+        </LinearLayout>
+
+        <!-- 共用内容容器：诊断由各文件块绘制边缘，用法保持原样。 -->
+        <FrameLayout
+            android:id="@+id/project_errors_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/project_errors_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:gravity="center"
+                android:text="@string/project_errors_empty" />
+
+            <ListView
+                android:id="@+id/project_errors_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="0dp"
+                android:paddingBottom="5dp"
+                android:clipToPadding="false"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

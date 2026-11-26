@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_table_first">第一页</string>
+    <string name="database_table_last">最后一页</string>
+    <string name="database_table_page_total_range">%1$d-%2$d / %3$d</string>
+    <string name="database_table_page_size_description">每页 %1$d 行，点击修改</string>
+    <string name="database_page_size_custom">自定义行数</string>
+    <string name="database_page_size_default">设为默认值</string>
+    <string name="database_page_size_apply">应用</string>
+    <string name="database_page_size_error">请输入 1–10000 的整数</string>
+</resources>

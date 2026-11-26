@@ -1,0 +1,16 @@
+<resources>
+    <string name="database_sql_undo">撤销</string>
+    <string name="database_sql_redo">重做</string>
+    <string name="database_sql_complete">代码提示（Ctrl+Space）</string>
+    <string name="database_sql_problems">SQL 检查与修正</string>
+    <string name="database_sql_splitter">拖动调整编辑区和结果区高度</string>
+    <string name="database_sql_result_tab">结果</string>
+    <string name="database_sql_output_tab">输出</string>
+    <string name="database_sql_no_issues">未发现本地拼写、引号或括号问题</string>
+    <string name="database_sql_issue_line">第 %1$d 行：%2$s</string>
+    <string name="database_sql_apply_fix">应用修正</string>
+    <string name="database_sql_stale_fix">SQL 已改变，请重新检查</string>
+    <string name="database_sql_metadata_unavailable">元数据提示暂不可用：%1$s</string>
+    <string name="database_sql_ready">可选中区域运行当前语句</string>
+    <string name="database_sql_select_compound">复合语句请先选中完整 SQL 再运行</string>
+</resources>

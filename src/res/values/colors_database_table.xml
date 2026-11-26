@@ -1,0 +1,15 @@
+<resources>
+    <color name="database_table_surface">#FFFFFFFF</color><color name="database_table_surface_dark">#FF1E1F22</color>
+    <color name="database_table_toolbar">#FFF7F8FA</color><color name="database_table_toolbar_dark">#FF2B2D30</color>
+    <color name="database_table_header">#FFF2F3F5</color><color name="database_table_header_dark">#FF2B2D30</color>
+    <color name="database_table_number">#FFF7F8FA</color><color name="database_table_number_dark">#FF25262A</color>
+    <color name="database_table_border">#FFD8DAE0</color><color name="database_table_border_dark">#FF3D3F44</color>
+    <color name="database_table_text">#FF1E1F22</color><color name="database_table_text_dark">#FFDFE1E5</color>
+    <color name="database_table_muted">#FF818594</color><color name="database_table_muted_dark">#FF9DA0A8</color>
+    <color name="database_table_selected">#FFD4E2FF</color><color name="database_table_selected_dark">#FF214283</color>
+    <color name="database_table_cell_focus">#FF3574F0</color><color name="database_table_cell_focus_dark">#FF548AF7</color>
+    <color name="database_table_modified">#FFFFF3CA</color><color name="database_table_modified_dark">#FF554828</color>
+    <color name="database_table_inserted">#FFEDF7ED</color><color name="database_table_inserted_dark">#FF253C2E</color>
+    <color name="database_table_removed">#FFFDEDEE</color><color name="database_table_removed_dark">#FF4F2E32</color>
+    <color name="database_table_success">#FF2D8C4F</color><color name="database_table_success_dark">#FF73BD8B</color>
+</resources>

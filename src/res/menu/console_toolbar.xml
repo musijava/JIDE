@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  控制台工具栏: 「停止」常驻, 准备和运行阶段可点; 独立运行进程负责可靠停止。
+  没跑的时候**置灰不可点**(禁用态口径与主界面一致: 同一支图标色 + 同一个透明度常量)。
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_stop" android:title="@string/console_stop"
+        android:icon="@drawable/ic_stop" android:showAsAction="always" />
+    <!-- Same explicit three-dot button and ThemePopupMenu as the main toolbar. -->
+    <item android:id="@+id/action_more" android:title="@string/btn_menu"
+        android:icon="@drawable/ic_more" android:showAsAction="always" />
+</menu>

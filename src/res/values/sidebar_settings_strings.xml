@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sidebar_placement">侧边栏展开位置</string>
+    <string name="sidebar_placement_opposite">入口对侧</string>
+    <string name="sidebar_placement_same">入口同侧</string>
+    <string-array name="sidebar_placement_options">
+        <item>@string/sidebar_placement_opposite</item>
+        <item>@string/sidebar_placement_same</item>
+    </string-array>
+</resources>

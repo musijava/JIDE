@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  项目配置弹窗(jide.json 缺失时/菜单「项目配置」): 源码目录、依赖目录、JDK 级别与运行参数。
+  目录行可以直接输入, 或点输入框内右侧文件夹图标在项目内挑选; JDK 级别是四个单选项(8 / 11 / 17 / 21)。
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="11sp"
+        android:textColor="@color/settings_desc"
+        android:text="@string/hint_config_src" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp">
+
+        <EditText
+            style="@style/AppDialogInput"
+            android:id="@+id/cfg_src"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="34dp"
+            android:paddingEnd="36dp"
+            android:singleLine="true"
+            android:textSize="12sp"
+            android:textColor="@color/input_text"
+            android:textColorHint="@color/input_hint" />
+
+        <ImageButton
+            android:id="@+id/cfg_src_pick"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="4dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="6dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_database_workspace_folder"
+            android:background="@drawable/bg_project_config_pick"
+            android:contentDescription="@string/action_pick_dir" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textSize="11sp"
+        android:textColor="@color/settings_desc"
+        android:text="@string/hint_config_lib" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp">
+
+        <EditText
+            style="@style/AppDialogInput"
+            android:id="@+id/cfg_lib"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="34dp"
+            android:paddingEnd="36dp"
+            android:singleLine="true"
+            android:textSize="12sp"
+            android:textColor="@color/input_text"
+            android:textColorHint="@color/input_hint" />
+
+        <ImageButton
+            android:id="@+id/cfg_lib_pick"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="4dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="6dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_database_workspace_folder"
+            android:background="@drawable/bg_project_config_pick"
+            android:contentDescription="@string/action_pick_dir" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textSize="11sp"
+        android:textColor="@color/settings_desc"
+        android:text="@string/hint_config_jdk" />
+
+    <!-- 单选标记自身有3dp顶部留白，外部1dp合为与目录框一致的4dp。 -->
+    <RadioGroup
+        android:id="@+id/cfg_jdk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="1dp"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/cfg_jdk_8"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:textSize="12sp"
+            android:textColor="@color/input_text"
+            android:text="@string/jdk_8" />
+
+        <RadioButton
+            android:id="@+id/cfg_jdk_11"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginLeft="8dp"
+            android:textSize="12sp"
+            android:textColor="@color/input_text"
+            android:text="@string/jdk_11" />
+
+        <RadioButton
+            android:id="@+id/cfg_jdk_17"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginLeft="8dp"
+            android:textSize="12sp"
+            android:textColor="@color/input_text"
+            android:text="@string/jdk_17" />
+
+        <RadioButton
+            android:id="@+id/cfg_jdk_21"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:layout_marginLeft="8dp"
+            android:textSize="12sp"
+            android:textColor="@color/input_text"
+            android:text="@string/jdk_21" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:labelFor="@+id/cfg_vm_options"
+        android:textSize="11sp"
+        android:textColor="@color/settings_desc"
+        android:text="@string/label_config_vm_options" />
+
+    <EditText
+        style="@style/AppDialogInput"
+        android:id="@id/cfg_vm_options"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:inputType="textMultiLine|textNoSuggestions"
+        android:imeOptions="flagNoExtractUi"
+        android:maxLines="3"
+        android:hint="@string/hint_config_vm_options" />
+</LinearLayout>
+</ScrollView>

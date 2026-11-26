@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_deletion_password_title">验证连接密码</string>
+    <string name="database_deletion_password_hint">当前数据源连接密码</string>
+    <string name="database_deletion_password_confirm">确定</string>
+    <string name="database_deletion_password_cancel">取消</string>
+    <string name="database_deletion_password_verifying">验证中..</string>
+    <string name="database_deletion_password_rejected">连接密码验证失败，请重新输入</string>
+    <string name="database_deletion_password_failed">验证失败，请重试</string>
+    <string name="database_deletion_executing">删除中..</string>
+    <string name="database_schema_drop">删除数据库</string>
+    <string name="database_schema_drop_title">删除数据库：%1$s</string>
+    <string name="database_schema_drop_notice">将永久删除此数据库及全部数据，无法撤销，请核对数据库名称</string>
+    <string name="database_schema_dropped">数据库已删除</string>
+    <string name="database_deletion_stale">删除操作已失效，请重新选择</string>
+</resources>

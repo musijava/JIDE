@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compact rounded tab; spans, dirty mark and pin retain the real tab identity. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tab_root" style="@style/TabChip" android:layout_marginEnd="6dp">
+    <ImageView android:id="@+id/tab_file_icon"
+        android:layout_width="14dp" android:layout_height="14dp"
+        android:layout_marginEnd="4dp" android:importantForAccessibility="no"
+        android:src="@drawable/ic_tab_java" />
+    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <TextView android:id="@+id/tab_title" style="@style/TabTitleText" />
+    </FrameLayout>
+    <TextView android:id="@+id/tab_dirty"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="3dp" android:textSize="11sp" android:text="*"
+        android:visibility="gone" />
+    <ImageView android:id="@+id/tab_pin"
+        android:layout_width="14dp" android:layout_height="14dp"
+        android:layout_marginStart="5dp" android:scaleType="fitCenter"
+        android:src="@drawable/ic_pin" android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="24dp" android:paddingBottom="24dp">
+    <ProgressBar android:id="@+id/symbol_search_progress"
+        android:layout_width="32dp" android:layout_height="32dp" android:indeterminate="true" />
+    <TextView android:id="@+id/symbol_search_label"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginLeft="16dp" android:text="@string/symbol_searching" android:textSize="14sp" />
+</LinearLayout>

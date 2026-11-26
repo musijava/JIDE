@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tabs_expand">展开标签</string>
+    <string name="tabs_collapse">收起标签</string>
+    <string name="tabs_all">全部标签</string>
+    <string name="tabs_close">关闭 %1$s</string>
+    <string name="tabs_pinned">已置顶</string>
+</resources>

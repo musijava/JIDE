@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_create_nullable">可空</string>
+    <string name="database_create_primary">主键</string>
+    <string name="database_create_increment">自增</string>
+    <string name="database_create_columns_count">列 (%1$d)</string>
+    <string name="database_create_edit_hint">点击字段编辑名称、类型、默认值及约束</string>
+</resources>

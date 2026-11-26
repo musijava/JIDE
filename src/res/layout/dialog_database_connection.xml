@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" android:text="@string/database_type" />
+                <Button style="@style/AppDialogFormButton" android:id="@+id/database_form_type" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp" android:minHeight="34dp" android:textAllCaps="false" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" android:text="@string/database_driver_version" />
+                <Button style="@style/AppDialogFormButton" android:id="@+id/database_form_driver" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="0dp" android:minHeight="34dp" android:textAllCaps="false" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:layout_marginBottom="4dp" android:text="@string/database_name" />
+        <EditText style="@style/AppDialogField" android:id="@+id/database_form_name" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="34dp" android:singleLine="true"
+            android:contentDescription="@string/database_name" android:inputType="textCapWords" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" android:text="@string/database_host" />
+                <EditText style="@style/AppDialogField" android:id="@+id/database_form_host" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="34dp"
+                    android:singleLine="true" android:inputType="textUri" android:contentDescription="@string/database_host" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="80dp" android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp" android:text="@string/database_port" />
+                <EditText style="@style/AppDialogField" android:id="@+id/database_form_port" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="34dp" android:singleLine="true"
+                    android:inputType="number" android:contentDescription="@string/database_port" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:layout_marginBottom="4dp" android:text="@string/database_catalog" />
+        <EditText style="@style/AppDialogField" android:id="@+id/database_form_catalog" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="34dp" android:singleLine="true"
+            android:inputType="text" android:contentDescription="@string/database_catalog" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:layout_marginBottom="4dp" android:text="@string/database_user" />
+        <EditText style="@style/AppDialogField" android:id="@+id/database_form_user" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="34dp" android:singleLine="true"
+            android:inputType="textNoSuggestions" android:contentDescription="@string/database_user" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:layout_marginBottom="4dp" android:text="@string/database_password" />
+        <FrameLayout android:id="@+id/database_form_password_box" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:padding="1dp" android:addStatesFromChildren="true">
+            <EditText style="@style/AppDialogField" android:id="@+id/database_form_password" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="0dp" android:layout_gravity="center_vertical"
+                android:minHeight="34dp" android:singleLine="true" android:inputType="textPassword"
+                android:saveEnabled="false" android:contentDescription="@string/database_password" />
+            <ImageButton android:id="@+id/database_form_password_visibility" android:layout_width="32dp"
+                android:layout_height="32dp" android:layout_gravity="end|center_vertical"
+                android:padding="9dp" android:scaleType="fitCenter"
+                android:background="@drawable/bg_icon_button" android:backgroundTint="@null"
+                android:src="@drawable/git_ic_visibility" android:contentDescription="@string/database_password_show" />
+        </FrameLayout>
+        <CheckBox android:id="@+id/database_form_tls" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="32dp" android:text="@string/database_tls"
+            android:layout_marginTop="4dp" android:layout_marginBottom="4dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="12sp" android:paddingBottom="4dp" android:text="@string/database_versions_notice" />
+        <Button style="@style/AppDialogFormButton" android:id="@+id/database_form_import" android:layout_width="match_parent"
+            android:layout_height="34dp" android:text="@string/database_import_driver" />
+        <Button style="@style/AppDialogFormButton" android:id="@+id/database_form_test" android:layout_width="match_parent"
+            android:layout_height="34dp" android:text="@string/database_test" />
+        <ProgressBar android:id="@+id/database_form_progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="3dp" android:indeterminate="true"
+            android:visibility="gone" />
+        <TextView android:id="@+id/database_form_status" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="12sp" android:paddingTop="4dp"
+            android:textIsSelectable="true" />
+    </LinearLayout>
+</ScrollView>

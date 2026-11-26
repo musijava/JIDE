@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 工具栏/面板的文字按钮: 按下时一层浅灰, 无边框(靠字色区分) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/pressed_overlay">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+    <item android:id="@android:id/mask"><shape><corners android:radius="8dp" /><solid android:color="#FFFFFFFF" /></shape></item>
+</ripple>

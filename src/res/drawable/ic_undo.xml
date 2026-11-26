@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 工具栏图标: 中灰, 浅色底(E4E4E4)与深色底(3C3F41)上都清楚 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF5F6368" android:pathData="M12.5,8 c-2.65,0 -5.05,0.99 -6.9,2.6 L2,7 v8 h8 l-3.62,-3.62 C7.88,10.28 10.05,9.5 12.5,9.5 c4.29,0 7.86,2.94 8.82,6.9 l1.94,-0.52 C22.04,11.14 17.72,8 12.5,8 Z" />
+</vector>

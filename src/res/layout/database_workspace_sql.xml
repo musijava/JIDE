@@ -1,0 +1,91 @@
+<com.jide.app.ui.DatabaseImeStableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/database_workspace_sql_root" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <HorizontalScrollView android:id="@+id/database_sql_actions" android:layout_width="match_parent"
+        android:layout_height="34dp" android:scrollbars="none" android:fillViewport="true">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="8dp">
+            <ImageButton android:id="@+id/database_workspace_sql_run" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_database_sql_run" android:contentDescription="@string/database_execute" />
+            <ImageButton android:id="@+id/database_workspace_sql_cancel" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_database_table_stop" android:contentDescription="@string/database_cancel" />
+            <View style="@style/DatabaseTableActionDivider" android:tag="sql_toolbar_divider" />
+            <ImageButton android:id="@+id/database_sql_undo" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_undo" android:contentDescription="@string/database_sql_undo" />
+            <ImageButton android:id="@+id/database_sql_redo" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_redo" android:contentDescription="@string/database_sql_redo" />
+            <View style="@style/DatabaseTableActionDivider" android:tag="sql_toolbar_divider" />
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_database_workspace_source" />
+            <TextView android:id="@+id/database_workspace_sql_source" android:layout_width="wrap_content"
+                android:layout_height="match_parent" android:paddingStart="6dp" android:paddingEnd="10dp" android:background="?android:attr/selectableItemBackground" android:contentDescription="@string/database_sql_select_schema" android:gravity="center_vertical" android:textSize="11sp" android:singleLine="true" />
+        </LinearLayout>
+    </HorizontalScrollView>
+    <View android:id="@+id/database_sql_top_line" android:layout_width="match_parent" android:layout_height="1dp" />
+    <com.jide.app.ui.DatabaseSqlSplitLayout android:id="@+id/database_sql_split_layout" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1">
+    <FrameLayout android:id="@+id/database_sql_editor_area" android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.jide.app.editor.CodeEditorView android:id="@+id/database_workspace_sql_editor"
+            android:layout_width="match_parent" android:layout_height="match_parent" android:saveEnabled="false" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/database_sql_splitter" android:layout_width="match_parent" android:layout_height="16dp"
+        android:contentDescription="@string/database_sql_splitter">
+        <View android:id="@+id/database_sql_split_line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_gravity="top" />
+        <View android:id="@+id/database_sql_split_handle" android:layout_width="32dp" android:layout_height="3dp" android:layout_gravity="center" />
+    </FrameLayout>
+    <LinearLayout android:id="@+id/database_sql_result_area" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:orientation="vertical">
+        <com.jide.app.ui.AnimatedTabBar android:id="@+id/database_sql_result_tabs" android:layout_width="match_parent"
+            android:layout_height="30dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/database_sql_result_tab" android:layout_width="80dp" android:layout_height="match_parent"
+                android:gravity="center" android:textSize="12sp" android:text="@string/database_sql_result_tab"
+                android:background="?android:attr/selectableItemBackground" />
+            <TextView android:id="@+id/database_sql_output_tab" android:layout_width="80dp" android:layout_height="match_parent"
+                android:gravity="center" android:textSize="12sp" android:text="@string/database_sql_output_tab"
+                android:background="?android:attr/selectableItemBackground" />
+        </com.jide.app.ui.AnimatedTabBar>
+        <LinearLayout android:id="@+id/database_sql_paging" android:layout_width="match_parent"
+            android:layout_height="30dp" android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingStart="4dp" android:paddingEnd="6dp" android:visibility="gone">
+            <ImageButton android:id="@+id/database_sql_page_first" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_database_table_first" android:contentDescription="@string/database_table_first" />
+            <ImageButton android:id="@+id/database_sql_page_previous" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_database_table_previous" android:contentDescription="@string/database_table_previous" />
+            <ImageButton android:id="@+id/database_sql_page_next" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_database_table_next" android:contentDescription="@string/database_table_next" />
+            <ImageButton android:id="@+id/database_sql_page_last" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_database_table_last" android:contentDescription="@string/database_table_last" />
+            <TextView android:id="@+id/database_sql_page_label" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:gravity="center_vertical" android:paddingStart="6dp"
+                android:textSize="11sp" android:singleLine="true" android:ellipsize="end" />
+            <ImageButton android:id="@+id/database_sql_page_more" style="@style/DatabaseTableAction"
+                android:src="@drawable/ic_more" android:contentDescription="@string/database_table_rows_count" />
+        </LinearLayout>
+        <View android:id="@+id/database_sql_result_line" android:layout_width="match_parent" android:layout_height="1dp" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <com.jide.app.ui.DatabaseResultScrollView android:id="@+id/database_sql_result_scroll" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:paddingRight="12dp" android:clipToPadding="false" android:fillViewport="true" android:scrollbars="none" android:overScrollMode="never">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:orientation="vertical">
+                    <LinearLayout android:id="@+id/database_workspace_sql_header" android:layout_width="wrap_content"
+                        android:layout_height="28dp" android:orientation="vertical" />
+                    <ListView android:id="@+id/database_workspace_sql_results" android:layout_width="wrap_content"
+                        android:layout_height="0dp" android:layout_weight="1" android:dividerHeight="1dp"
+                        android:paddingBottom="12dp" android:clipToPadding="false" android:scrollbars="none" android:cacheColorHint="@android:color/transparent" />
+                </LinearLayout>
+            </com.jide.app.ui.DatabaseResultScrollView>
+            <com.jide.app.ui.DatabaseResultScrollbars android:id="@+id/database_sql_result_scrollbars"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+            <ScrollView android:id="@+id/database_sql_output_scroll" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:fillViewport="true" android:visibility="gone">
+                <TextView android:id="@+id/database_sql_output" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:padding="10dp" android:textSize="12sp" android:fontFamily="monospace" android:textIsSelectable="true" />
+            </ScrollView>
+        </FrameLayout>
+    </LinearLayout>
+    </com.jide.app.ui.DatabaseSqlSplitLayout>
+    <View android:id="@+id/database_sql_status_line" android:layout_width="match_parent" android:layout_height="1dp" />
+    <TextView android:id="@+id/database_workspace_sql_status" android:layout_width="match_parent" android:layout_height="28dp"
+        android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="8dp" android:textSize="11sp"
+        android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+</com.jide.app.ui.DatabaseImeStableLayout>

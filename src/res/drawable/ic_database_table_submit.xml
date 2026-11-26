@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2000-2024 JetBrains s.r.o. and contributors.
+     Use of this source code is governed by the Apache 2.0 license.
+     IDEA Data Editor toolbar Submit action (Ctrl+Enter):
+     https://www.jetbrains.com/help/idea/data-editor-and-viewer.html
+     Original SVG: https://resources.jetbrains.com/help/img/idea/2026.2/database-plugin.icons.expui.submitDB.svg
+     Original path geometry, stroke width, joins, and color preserved. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="20dp"
+    android:viewportWidth="16" android:viewportHeight="16">
+    <path android:fillColor="#00000000"
+        android:strokeColor="#369650"
+        android:strokeWidth="1" android:strokeLineJoin="round"
+        android:pathData="M2.5 7.5L8 2.5L13.5 7.5H9.5V13.5H6.5V7.5H2.5Z" />
+</vector>

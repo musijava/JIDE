@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="search_field_inset">4dp</dimen>
+    <dimen name="search_field_viewport_height">40dp</dimen>
+    <dimen name="search_field_content_height">34dp</dimen>
+    <dimen name="search_panel_margin">4dp</dimen>
+    <dimen name="search_panel_padding">2dp</dimen>
+    <dimen name="search_panel_padding_vertical">4dp</dimen>
+    <dimen name="search_panel_radius">6dp</dimen>
+    <dimen name="search_panel_border_width">1dp</dimen>
+    <dimen name="search_row_gap">2dp</dimen>
+    <dimen name="search_action_height">34dp</dimen>
+    <dimen name="search_history_size">32dp</dimen>
+    <dimen name="search_control_size">32dp</dimen>
+    <dimen name="search_compact_control_size">28dp</dimen>
+    <dimen name="search_compact_control_padding">6dp</dimen>
+    <dimen name="search_close_gap">8dp</dimen>
+    <dimen name="search_expand_gap">8dp</dimen>
+    <dimen name="search_option_size">28dp</dimen>
+    <dimen name="search_control_gap">4dp</dimen>
+    <dimen name="search_input_min_width">120dp</dimen>
+    <dimen name="search_replace_action_min_width">56dp</dimen>
+    <dimen name="search_count_min_width">60dp</dimen>
+    <dimen name="search_count_max_width">160dp</dimen>
+</resources>

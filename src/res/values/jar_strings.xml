@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jar_stage_copy_dependencies">复制依赖...</string>
+    <string name="jar_done_with_dependencies">%1$s\n\n迁移时请同时复制同目录下的配套依赖文件夹。</string>
+</resources>

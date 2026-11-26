@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="diagnostics_badge_edge_gap">4dp</dimen>
+    <!-- 10dp editor scrollbar visual band plus the shared 4dp badge edge gap. -->
+    <dimen name="diagnostics_badge_right_inset">14dp</dimen>
+    <dimen name="toolbar_pad_h">4dp</dimen>
+    <dimen name="toolbar_pad_v">2dp</dimen>
+    <dimen name="toolbar_title_text">18sp</dimen>
+    <dimen name="toolbar_button_text">14sp</dimen>
+    <dimen name="toolbar_button_text_small">12sp</dimen>
+    <dimen name="toolbar_button_pad_h">12dp</dimen>
+    <dimen name="toolbar_button_pad_v">7dp</dimen>
+    <dimen name="divider_height">0.3dp</dimen>
+
+
+    <!-- 控制台: 等宽输出, 比编辑器正文小一档 -->
+    <dimen name="console_text">13sp</dimen>
+    <dimen name="console_pad">10dp</dimen>
+
+    <dimen name="input_text">13sp</dimen>
+    <dimen name="input_pad_h">8dp</dimen>
+    <dimen name="input_pad_v">6dp</dimen>
+
+    <dimen name="tab_text">11sp</dimen>
+    <dimen name="tab_pad_h">8dp</dimen>
+    <dimen name="tab_pad_v">5dp</dimen>
+    <dimen name="tab_gap">1dp</dimen>
+
+    <dimen name="panel_row_height">36dp</dimen>
+    <dimen name="panel_row_text">13sp</dimen>
+    <dimen name="panel_row_pad_start">10dp</dimen>
+    <dimen name="panel_row_pad_end">10dp</dimen>
+    <dimen name="panel_indent">14dp</dimen>
+    <dimen name="panel_mark_size">16dp</dimen>
+    <dimen name="panel_accent_bar">3dp</dimen>
+
+    <dimen name="panel_subtitle_text">10sp</dimen>
+    <dimen name="panel_pad_h">12dp</dimen>
+    <dimen name="panel_pad_v">7dp</dimen>
+    <dimen name="panel_grip_width">24dp</dimen>
+    <dimen name="panel_button_text">12sp</dimen>
+    <dimen name="panel_button_pad_h">8dp</dimen>
+    <dimen name="panel_button_pad_v">6dp</dimen>
+    <dimen name="panel_empty_pad_v">18dp</dimen>
+    <dimen name="settings_pad_h">16dp</dimen>
+    <dimen name="settings_group_pad_v">8dp</dimen>
+    <dimen name="settings_title_text">15sp</dimen>
+    <dimen name="settings_desc_text">12sp</dimen>
+    <!-- 行号栏与输出区之间的间距(行号右对齐后留出的这道缝) -->
+    <dimen name="console_gutter_gap">6dp</dimen>
+    <!-- 终端输入行的最小宽度(光标停得住, 不至于只有一根线) -->
+    <dimen name="console_input_min">120dp</dimen>
+    <!-- 底部快捷插入栏: 每个键的最小宽度与左右内边距(键多, 靠横向滚动放) -->
+    <dimen name="key_min_width">38dp</dimen>
+    <dimen name="key_width">38dp</dimen>
+    <dimen name="key_height">30dp</dimen>
+    <dimen name="key_pad_h">8dp</dimen>
+    <dimen name="key_pad_v">2dp</dimen>
+    <dimen name="key_toggle_width">44dp</dimen>
+    <dimen name="key_toggle_height">34dp</dimen>
+    <dimen name="key_grid_row_height">30dp</dimen>
+</resources>

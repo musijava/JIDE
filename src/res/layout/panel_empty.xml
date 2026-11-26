@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 空目录提示 -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:paddingTop="@dimen/panel_empty_pad_v"
+    android:paddingBottom="@dimen/panel_empty_pad_v"
+    android:textSize="@dimen/panel_button_text"
+    android:textColor="@color/tree_empty_text"
+    android:text="@string/tree_empty" />

@@ -1,0 +1,8 @@
+<resources>
+    <string name="database_cell_editor">编辑 %1$s</string>
+    <string name="database_cell_done">完成 ↵</string>
+    <string name="database_cell_stale">表格内容已变化，请重新打开单元格</string>
+    <string name="database_cell_invalid_value">单元格值无效</string>
+    <string name="database_cell_cancel_edit">取消修改</string>
+    <string name="database_cell_retry_edit">重新输入</string>
+</resources>

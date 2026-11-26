@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_group_file_tree">文件树</string>
+    <string name="set_file_tree_sort">排序方式</string>
+    <string name="file_tree_sort_name">按名称</string>
+    <string name="file_tree_sort_updated">按更新时间（最新优先）</string>
+    <string-array name="file_tree_sort_options">
+        <item>@string/file_tree_sort_name</item>
+        <item>@string/file_tree_sort_updated</item>
+    </string-array>
+</resources>

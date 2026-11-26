@@ -1,0 +1,5 @@
+<resources>
+    <string name="database_tree_expand">展开表结构</string>
+    <string name="database_tree_expand_named">展开 %1$s 的表结构</string>
+    <string name="database_tree_collapse_named">收起 %1$s 的表结构</string>
+</resources>

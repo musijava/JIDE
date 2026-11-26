@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_insert_value">值</string>
+    <string name="database_insert_edit_title">修改新增行</string>
+    <string name="database_insert_required">必填</string>
+    <string name="database_insert_required_error">请填写 %1$s，如需空字符串，请选择“值”</string>
+    <string name="database_insert_default">默认值：%1$s</string>
+    <string name="database_insert_empty_default">\"\"（空字符串）</string>
+    <string name="database_insert_no_default">无默认值</string>
+    <string name="database_insert_nullable">允许 NULL</string>
+    <string name="database_insert_not_null">NOT NULL</string>
+    <string name="database_insert_unknown_null">可空性未知</string>
+    <string name="database_insert_auto">AUTO_INCREMENT</string>
+    <string name="database_insert_auto_choice">自动</string>
+    <string name="database_insert_generated">由数据库生成</string>
+    <string name="database_insert_preview">仅支持预览</string>
+    <string name="database_insert_input">%1$s 的值</string>
+</resources>

@@ -1,0 +1,20 @@
+<resources>
+    <string name="database_table_pending_preview">未提交的更改</string>
+    <string name="database_table_pending_empty">没有未提交的更改</string>
+    <string name="database_table_pending_notice">以下更改尚未提交到数据库</string>
+    <string name="database_table_pending_row">第 %1$d 行</string>
+    <string name="database_table_sort_direction">排序方式</string>
+    <string name="database_table_column_sort">按 %1$s 排序：%2$s，点击切换方向</string>
+    <string name="database_table_where_label">WHERE</string>
+    <string name="database_table_where_expression">筛选条件</string>
+    <string name="database_column_search">搜索此字段的值</string>
+    <string name="database_column_manual">输入一个完整值</string>
+    <string name="database_column_add_value">加入</string>
+    <string name="database_column_clear">清除筛选</string>
+    <string name="database_column_apply">应用</string>
+    <string name="database_column_apply_count">应用（%1$d）</string>
+    <string name="database_column_more">    </string>
+    <string name="database_column_empty_string">（空字符串）</string>
+    <string name="database_column_retry">重试</string>
+    <string name="database_table_vertical_scroll">竖直拖动滚动条</string>
+</resources>

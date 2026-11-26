@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2000-2021 JetBrains s.r.o.; licensed under Apache-2.0.
+     JIDE custom letter; backing circle adapted from JetBrains class.svg.
+     Attribution and license: assets/licenses/jetbrains-icons-NOTICE.txt -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp" android:height="16dp"
+    android:viewportWidth="16" android:viewportHeight="16">
+    <path android:fillColor="#B99BF8" android:fillAlpha="0.6"
+        android:fillType="evenOdd"
+        android:pathData="M15,8 C15,11.866 11.866,15 8,15 C4.134,15 1,11.866 1,8 C1,4.134 4.134,1 8,1 C11.866,1 15,4.134 15,8" />
+    <group android:translateX="0" android:translateY="0">
+        <path android:fillColor="#231F20" android:fillAlpha="0.7"
+            android:fillType="evenOdd"
+            android:pathData="M4.8,5.5 L6,5.5 L8,10 L10,5.5 L11.2,5.5 L8.65,11.2 L7.35,11.2 Z" />
+    </group>
+</vector>

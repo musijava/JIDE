@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  工具栏动作 id: 菜单 XML 里只放"常驻图标"(运行/撤销/重做/溢出), 其余动作由**自绘弹窗**列出 ——
+  但 id 仍集中声明在这里, 于是分派代码(onToolbarAction)对所有动作一视同仁, 增删动作只改一处。
+-->
+<resources>
+    <item name="action_save" type="id" />
+    <item name="action_format" type="id" />
+    <item name="action_cleanup_imports" type="id" />
+    <item name="action_build" type="id" />
+    <item name="action_find" type="id" />
+    <item name="action_expand_folds" type="id" />
+    <item name="action_open_project" type="id" />
+    <item name="action_close_project" type="id" />
+    <item name="action_settings" type="id" />
+    <item name="action_project_config" type="id" />
+</resources>

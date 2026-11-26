@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "purpose": "Official Google core-library desugaring inputs for Android API 21; D8 program inputs and L8 library implementation are separate.",
+  "version": "2.0.4",
+  "upstream_source_commit": "ed7b0012869402d8755876723d75cccd6ff652d0",
+  "upstream_source_url": "https://github.com/google/desugar_jdk_libs/tree/ed7b0012869402d8755876723d75cccd6ff652d0",
+  "dependencies": [
+    {
+      "file": "desugar_jdk_libs-2.0.4.jar",
+      "upstream_url": "https://dl.google.com/dl/android/maven2/com/android/tools/desugar_jdk_libs/2.0.4/desugar_jdk_libs-2.0.4.jar",
+      "upstream_sha256": "3bf4004c745f4c3740eea4c5729766b27746236f095c0fc52870e861183cbb9c",
+      "packaged_sha256": "3bf4004c745f4c3740eea4c5729766b27746236f095c0fc52870e861183cbb9c",
+      "bytes": 5999671,
+      "license": "GPL-2.0-only WITH Classpath-exception-2.0"
+    },
+    {
+      "file": "desugar_jdk_libs_configuration-2.0.4.jar",
+      "upstream_url": "https://dl.google.com/dl/android/maven2/com/android/tools/desugar_jdk_libs_configuration/2.0.4/desugar_jdk_libs_configuration-2.0.4.jar",
+      "upstream_sha256": "65ca5e091f76154b0f39337cb15e3087ccdd2691aa320b6f94aa41ec0ec8a6d0",
+      "packaged_sha256": "65ca5e091f76154b0f39337cb15e3087ccdd2691aa320b6f94aa41ec0ec8a6d0",
+      "bytes": 54815,
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "extracted": [
+    {
+      "file": "desugar.json",
+      "from_jar": "desugar_jdk_libs_configuration-2.0.4.jar",
+      "member": "META-INF/desugar/d8/desugar.json",
+      "sha256": "85e5185db3999de7def0a25e08983edf5e8101b59c517cfd047e78e2b4cb4e22"
+    },
+    {
+      "file": "LICENSE-configuration.txt",
+      "from_jar": "desugar_jdk_libs_configuration-2.0.4.jar",
+      "member": "LICENSE",
+      "sha256": "68834f116f8ff545f05d14753357b620748156d60ee36b26beab4cb3f317efe4"
+    }
+  ],
+  "documents": [
+    {
+      "file": "LICENSE-runtime.txt",
+      "upstream_url": "https://raw.githubusercontent.com/google/desugar_jdk_libs/ed7b0012869402d8755876723d75cccd6ff652d0/LICENSE",
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
+    },
+    {
+      "file": "ASSEMBLY_EXCEPTION.txt",
+      "upstream_url": "https://raw.githubusercontent.com/google/desugar_jdk_libs/ed7b0012869402d8755876723d75cccd6ff652d0/ASSEMBLY_EXCEPTION",
+      "sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb"
+    },
+    {
+      "file": "ADDITIONAL_LICENSE_INFO.txt",
+      "upstream_url": "https://raw.githubusercontent.com/google/desugar_jdk_libs/ed7b0012869402d8755876723d75cccd6ff652d0/ADDITIONAL_LICENSE_INFO",
+      "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916"
+    }
+  ]
+}

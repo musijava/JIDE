@@ -1,0 +1,125 @@
+<resources>
+    <style name="AppDialogTheme" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_app_dialog</item>
+        <item name="android:colorBackground">@color/database_table_surface</item>
+        <item name="android:colorAccent">@color/database_table_cell_focus</item>
+        <item name="android:textColorPrimary">@color/database_table_text</item>
+        <item name="android:textColorSecondary">@color/database_table_muted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:windowAnimationStyle">@style/AppDialogWindowAnimation</item>
+        <item name="android:windowSoftInputMode">stateAlwaysHidden|adjustResize</item>
+        <item name="android:backgroundDimAmount">0.28</item>
+        <item name="android:buttonStyle">@style/AppDialogButton</item>
+        <item name="android:buttonBarButtonStyle">@style/AppDialogButton</item>
+        <item name="android:editTextStyle">@style/AppDialogInput</item>
+        <item name="android:checkboxStyle">@style/AppDialogCheckBox</item>
+        <item name="android:radioButtonStyle">@style/AppDialogRadioButton</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/bg_compact_radio</item>
+        <item name="android:listChoiceIndicatorMultiple">@drawable/bg_compact_checkbox</item>
+        <item name="android:checkedTextViewStyle">@style/AppDialogCheckedTextView</item>
+        <item name="android:listPreferredItemHeightSmall">32dp</item>
+        <item name="android:listPreferredItemHeight">32dp</item>
+        <item name="android:listPreferredItemPaddingStart">12dp</item>
+        <item name="android:listPreferredItemPaddingEnd">12dp</item>
+        <item name="android:textAppearanceListItemSmall">@style/AppDialogListText</item>
+        <item name="android:textAppearanceListItem">@style/AppDialogListText</item>
+        <item name="android:alertDialogTheme">@style/AppDialogTheme</item>
+    </style>
+    <style name="AppDialogThemeDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_app_dialog_dark</item>
+        <item name="android:colorBackground">@color/database_table_surface_dark</item>
+        <item name="android:colorAccent">@color/database_table_cell_focus_dark</item>
+        <item name="android:textColorPrimary">@color/database_table_text_dark</item>
+        <item name="android:textColorSecondary">@color/database_table_muted_dark</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:windowAnimationStyle">@style/AppDialogWindowAnimation</item>
+        <item name="android:windowSoftInputMode">stateAlwaysHidden|adjustResize</item>
+        <item name="android:backgroundDimAmount">0.28</item>
+        <item name="android:buttonStyle">@style/AppDialogButtonDark</item>
+        <item name="android:buttonBarButtonStyle">@style/AppDialogButtonDark</item>
+        <item name="android:editTextStyle">@style/AppDialogInputDark</item>
+        <item name="android:checkboxStyle">@style/AppDialogCheckBoxDark</item>
+        <item name="android:radioButtonStyle">@style/AppDialogRadioButtonDark</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/bg_compact_radio_dark</item>
+        <item name="android:listChoiceIndicatorMultiple">@drawable/bg_compact_checkbox_dark</item>
+        <item name="android:checkedTextViewStyle">@style/AppDialogCheckedTextView</item>
+        <item name="android:listPreferredItemHeightSmall">32dp</item>
+        <item name="android:listPreferredItemHeight">32dp</item>
+        <item name="android:listPreferredItemPaddingStart">12dp</item>
+        <item name="android:listPreferredItemPaddingEnd">12dp</item>
+        <item name="android:textAppearanceListItemSmall">@style/AppDialogListText</item>
+        <item name="android:textAppearanceListItem">@style/AppDialogListText</item>
+        <item name="android:alertDialogTheme">@style/AppDialogThemeDark</item>
+    </style>
+    <style name="AppDialogWindowAnimation" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/app_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/app_dialog_exit</item>
+    </style>
+    <style name="AppDialogButton" parent="@android:style/Widget.Material.Light.Button.Borderless">
+        <item name="android:minHeight">32dp</item><item name="android:minWidth">64dp</item>
+        <item name="android:paddingLeft">12dp</item><item name="android:paddingRight">12dp</item>
+        <item name="android:paddingTop">0dp</item><item name="android:paddingBottom">0dp</item>
+        <item name="android:textSize">12sp</item><item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/database_table_text</item>
+        <item name="android:background">@drawable/bg_app_dialog_button</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="AppDialogButtonDark" parent="AppDialogButton">
+        <item name="android:textColor">@color/database_table_text_dark</item>
+        <item name="android:background">@drawable/bg_app_dialog_button_dark</item>
+    </style>
+    <style name="AppDialogInput" parent="@android:style/Widget.Material.Light.EditText">
+        <item name="android:minHeight">34dp</item><item name="android:textSize">12sp</item>
+        <item name="android:includeFontPadding">true</item><item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">8dp</item><item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">4dp</item><item name="android:paddingBottom">4dp</item>
+        <item name="android:background">@drawable/bg_app_dialog_input</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="AppDialogInputDark" parent="AppDialogInput">
+        <item name="android:textColor">@color/database_table_text_dark</item>
+        <item name="android:textColorHint">@color/database_table_muted_dark</item>
+        <item name="android:background">@drawable/bg_app_dialog_input_dark</item>
+    </style>
+    <style name="AppDialogListText" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="AppDialogCheckBox" parent="@android:style/Widget.Material.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/bg_compact_checkbox_control</item>
+        <item name="android:buttonTint">@null</item><item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item><item name="android:textSize">12sp</item>
+        <item name="android:background">@null</item>
+    </style>
+    <style name="AppDialogCheckBoxDark" parent="AppDialogCheckBox">
+        <item name="android:button">@drawable/bg_compact_checkbox_control_dark</item>
+        <item name="android:background">@null</item>
+    </style>
+    <style name="AppDialogRadioButton" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/bg_compact_radio_control</item>
+        <item name="android:buttonTint">@null</item><item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item><item name="android:textSize">12sp</item>
+        <item name="android:background">@null</item>
+    </style>
+    <style name="AppDialogRadioButtonDark" parent="AppDialogRadioButton">
+        <item name="android:button">@drawable/bg_compact_radio_control_dark</item>
+        <item name="android:background">@null</item>
+    </style>
+    <style name="AppDialogCheckedTextView" parent="@android:style/Widget.Material.CheckedTextView">
+        <item name="android:checkMarkTint">@null</item><item name="android:minHeight">32dp</item>
+        <item name="android:paddingTop">0dp</item><item name="android:paddingBottom">0dp</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="AppDialogField">
+        <item name="android:textSize">12sp</item><item name="android:paddingTop">4dp</item><item name="android:paddingBottom">4dp</item>
+        <item name="android:paddingLeft">8dp</item><item name="android:paddingRight">8dp</item>
+        <item name="android:layout_marginTop">4dp</item><item name="android:minHeight">34dp</item>
+    </style>
+    <style name="AppDialogFormButton">
+        <item name="android:textSize">12sp</item><item name="android:layout_marginTop">4dp</item>
+        <item name="android:minHeight">0dp</item><item name="android:paddingTop">0dp</item><item name="android:paddingBottom">0dp</item>
+    </style>
+</resources>

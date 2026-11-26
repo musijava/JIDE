@@ -1,0 +1,14 @@
+Google Material Symbols
+
+The settings edit icon is the Google Material Symbols Rounded edit icon,
+optical size 20, distributed under the Apache License, Version 2.0.
+
+Upstream project: https://github.com/google/material-design-icons
+Upstream asset: https://raw.githubusercontent.com/google/material-design-icons/master/symbols/web/edit/materialsymbolsrounded/edit_20px.svg
+Downloaded SVG SHA-256: e32a8939232800b2cf69316a00a12bd942ca0a1926459a77148debcb20363dc0
+
+The original path is unchanged. Android VectorDrawable conversion adds a
+translation of 960 units on the Y axis to preserve the SVG viewBox origin.
+The display size is 18dp and the color follows the application theme.
+
+License: material-symbols-LICENSE.txt

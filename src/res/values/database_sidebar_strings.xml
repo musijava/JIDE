@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="database_workspace_no_sources">未添加数据源</string>
+    <string name="database_workspace_delete_source">删除数据源</string>
+    <string name="database_workspace_current_source">%1$s [当前]</string>
+</resources>

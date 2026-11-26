@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 新建/重命名对话框里的输入框(内边距由 XML 描述, 不在代码里 setPadding) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="4dp">
+
+    <EditText
+        style="@style/AppDialogInput"
+        android:id="@+id/dialog_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="34dp"
+        android:singleLine="true"
+        android:textSize="12sp"
+        android:textColor="@color/input_text"
+        android:textColorHint="@color/input_hint" />
+</LinearLayout>

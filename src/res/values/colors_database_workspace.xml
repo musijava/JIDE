@@ -1,0 +1,14 @@
+<resources>
+    <color name="database_workspace_bg">#FFF7F8FA</color>
+    <color name="database_workspace_bg_dark">#FF2B2D30</color>
+    <color name="database_workspace_text">#FF1E1F22</color>
+    <color name="database_workspace_text_dark">#FFDFE1E5</color>
+    <color name="database_workspace_muted">#FF6C707E</color>
+    <color name="database_workspace_muted_dark">#FF9DA0A8</color>
+    <color name="database_workspace_selection">#FFD4E2FF</color>
+    <color name="database_workspace_selection_dark">#FF43454A</color>
+    <color name="database_workspace_accent">#FF3574F0</color>
+    <color name="database_workspace_connected">#FF59A869</color>
+    <color name="database_workspace_border">#FFD3D5DB</color>
+    <color name="database_workspace_border_dark">#FF43454A</color>
+</resources>

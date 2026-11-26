@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="git_worktree_busy">正在处理项目文件，请稍候</string>
+    <string name="git_startup_wait">正在等待上一次 Git 操作停止，随后恢复项目…</string>
+    <string name="git_unsaved_title">有未保存的文件</string>
+    <string name="git_unsaved_message">请先保存编辑中的文件，再重新执行 Git 操作。保存后如有本地更改，需要先提交，才能拉取或切换分支。</string>
+</resources>

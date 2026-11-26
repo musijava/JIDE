@@ -1,0 +1,185 @@
+{
+  "utc": "2026-10-18T20:41:12.419935+00:00",
+  "purpose": "Standalone Eclipse JDT formatter runtime matching existing ECJ 3.37.0; no OSGi startup",
+  "existing_ecj": "../ecj.jar, unchanged 3.37.0.v20240215-1558",
+  "standalone_probe": ".jide-r318/dependencies/runtime-prefs-api/receipt.json",
+  "status": "Android compatibility adaptations complete; final packaged SHA-256 values pinned",
+  "dependencies": [
+    {
+      "file": "org.eclipse.core.contenttype-3.9.300.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.contenttype/3.9.300/org.eclipse.core.contenttype-3.9.300.jar",
+      "upstream_sha256": "c2c553b07ad8a69e1c8cdea48697d8d8857af140f50e4e12fecf465fb4bc2fbd",
+      "packaged_sha256": "c2c553b07ad8a69e1c8cdea48697d8d8857af140f50e4e12fecf465fb4bc2fbd",
+      "bytes": 106252,
+      "adaptations": {},
+      "embedded_license_files": [
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.contenttype/3.9.300/org.eclipse.core.contenttype-3.9.300-sources.jar",
+      "license": "EPL-2.0"
+    },
+    {
+      "file": "org.eclipse.core.jobs-3.15.200.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.jobs/3.15.200/org.eclipse.core.jobs-3.15.200.jar",
+      "upstream_sha256": "ceb9e68fd2226068a0e07bda3c8a21bd6cd996552874934b8026c58547ccdbd3",
+      "packaged_sha256": "5232a22c2865dfa817055d9fea34af4239b5533037c5d5d82269933009ce043c",
+      "bytes": 107645,
+      "adaptations": {
+        "org/eclipse/core/internal/jobs/JobListeners.class": [
+          "Thread.onSpinWait optional hint bridge"
+        ]
+      },
+      "embedded_license_files": [
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.jobs/3.15.200/org.eclipse.core.jobs-3.15.200-sources.jar",
+      "license": "EPL-2.0"
+    },
+    {
+      "file": "org.eclipse.core.resources-3.20.100.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.resources/3.20.100/org.eclipse.core.resources-3.20.100.jar",
+      "upstream_sha256": "60880e30a297784a37ceb944d339852a8a6d33ff0615da043f58b458232cd163",
+      "packaged_sha256": "60880e30a297784a37ceb944d339852a8a6d33ff0615da043f58b458232cd163",
+      "bytes": 946215,
+      "adaptations": {},
+      "embedded_license_files": [
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.resources/3.20.100/org.eclipse.core.resources-3.20.100-sources.jar",
+      "license": "EPL-2.0"
+    },
+    {
+      "file": "org.eclipse.core.runtime-3.31.0.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.runtime/3.31.0/org.eclipse.core.runtime-3.31.0.jar",
+      "upstream_sha256": "f883cb596392adb49fa45b97e5a58b219c44d5f151c9134a4d05c68312a0a06f",
+      "packaged_sha256": "55f5c0aef830625ebd8ab5e9b226ba599b734c3fd4eda53f5cfa7edc4320f3a6",
+      "bytes": 71893,
+      "adaptations": {
+        "org/eclipse/core/internal/runtime/InternalPlatform.class": [
+          "StackWalker caller-identification bridge"
+        ],
+        "org/eclipse/core/runtime/ILog.class": [
+          "StackWalker caller-identification bridge"
+        ]
+      },
+      "embedded_license_files": [
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.core.runtime/3.31.0/org.eclipse.core.runtime-3.31.0-sources.jar",
+      "license": "EPL-2.0"
+    },
+    {
+      "file": "org.eclipse.equinox.common-3.19.0.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.common/3.19.0/org.eclipse.equinox.common-3.19.0.jar",
+      "upstream_sha256": "67474862af2ff101aaa4ddd9e097bb0f650ed61bb00367e2c1d86cc266ac97e1",
+      "packaged_sha256": "a917909a4c5c23bb656e5aac7971fb6d8a9086cb0cd2a726a98374cd47d36f09",
+      "bytes": 147853,
+      "adaptations": {
+        "org/eclipse/core/runtime/Status.class": [
+          "StackWalker caller-identification bridge"
+        ]
+      },
+      "embedded_license_files": [
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.common/3.19.0/org.eclipse.equinox.common-3.19.0-sources.jar",
+      "license": "EPL-2.0"
+    },
+    {
+      "file": "org.eclipse.equinox.preferences-3.11.0.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.preferences/3.11.0/org.eclipse.equinox.preferences-3.11.0.jar",
+      "upstream_sha256": "3a0b0d0013c02973ce45bf42f46a837c9dd218017cb469170253ea021b580045",
+      "packaged_sha256": "3a0b0d0013c02973ce45bf42f46a837c9dd218017cb469170253ea021b580045",
+      "bytes": 128245,
+      "adaptations": {},
+      "embedded_license_files": [
+        "about_files/LICENSE-2.0.txt",
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.equinox.preferences/3.11.0/org.eclipse.equinox.preferences-3.11.0-sources.jar",
+      "license": "EPL-2.0",
+      "third_party_licenses": [
+        "Apache-2.0 (OSGi API; Apache Felix Resolver where present)"
+      ]
+    },
+    {
+      "file": "org.eclipse.jdt.core-3.37.0.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/jdt/org.eclipse.jdt.core/3.37.0/org.eclipse.jdt.core-3.37.0.jar",
+      "upstream_sha256": "dd31a1495f2a5529e58da2426c8b21932936f769263722fa3561ce0839cbfffe",
+      "packaged_sha256": "dd31a1495f2a5529e58da2426c8b21932936f769263722fa3561ce0839cbfffe",
+      "bytes": 4267437,
+      "adaptations": {},
+      "embedded_license_files": [
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/jdt/org.eclipse.jdt.core/3.37.0/org.eclipse.jdt.core-3.37.0-sources.jar",
+      "license": "EPL-2.0"
+    },
+    {
+      "file": "org.eclipse.osgi-3.19.0.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.osgi/3.19.0/org.eclipse.osgi-3.19.0.jar",
+      "upstream_sha256": "54fdb98ced9062689b0459d67a202137867e8647c486b7f47ad64ea3160efa2e",
+      "packaged_sha256": "54fdb98ced9062689b0459d67a202137867e8647c486b7f47ad64ea3160efa2e",
+      "bytes": 1545760,
+      "adaptations": {},
+      "embedded_license_files": [
+        "about_files/LICENSE-2.0.txt",
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.osgi/3.19.0/org.eclipse.osgi-3.19.0-sources.jar",
+      "license": "EPL-2.0",
+      "third_party_licenses": [
+        "Apache-2.0 (OSGi API; Apache Felix Resolver where present)"
+      ]
+    },
+    {
+      "file": "org.eclipse.text-3.14.0.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.text/3.14.0/org.eclipse.text-3.14.0.jar",
+      "upstream_sha256": "b2fed1a6a45b17a185a19c07d082a1c69718139e101b0afbf0db0e756322d9fc",
+      "packaged_sha256": "b2fed1a6a45b17a185a19c07d082a1c69718139e101b0afbf0db0e756322d9fc",
+      "bytes": 359274,
+      "adaptations": {},
+      "embedded_license_files": [
+        "about.html"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/eclipse/platform/org.eclipse.text/3.14.0/org.eclipse.text-3.14.0-sources.jar",
+      "license": "EPL-2.0"
+    },
+    {
+      "file": "org.osgi.service.prefs-1.1.2.jar",
+      "upstream_url": "https://repo.maven.apache.org/maven2/org/osgi/org.osgi.service.prefs/1.1.2/org.osgi.service.prefs-1.1.2.jar",
+      "upstream_sha256": "43c7c870710e363405d422da653cce0d798a4537f76e4930f79bceadd3a55345",
+      "packaged_sha256": "43c7c870710e363405d422da653cce0d798a4537f76e4930f79bceadd3a55345",
+      "bytes": 20165,
+      "adaptations": {},
+      "embedded_license_files": [
+        "META-INF/LICENSE"
+      ],
+      "source_url": "https://repo.maven.apache.org/maven2/org/osgi/org.osgi.service.prefs/1.1.2/org.osgi.service.prefs-1.1.2-sources.jar",
+      "license": "Apache-2.0"
+    }
+  ],
+  "schema_version": 1,
+  "documents": [
+    {
+      "file": "EPL-2.0.txt",
+      "upstream_url": "https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt",
+      "sha256": "0becf16567beb77fa252b7664631dd177c8f9a1889e48995b45379c7130e5303"
+    }
+  ],
+  "existing_ecj_sha256": "cde026ff966b48b5e5f148b6f041ceff3cf4f85cf75155f4ec0f40e4ee14b545",
+  "generated": [
+    {
+      "file": "jide-jdt-android-compat.jar",
+      "packaged_sha256": "252d83564c59cd5bd5d546b1cd607d1313f2c366fb44cb16f6e402561d55bb33",
+      "bytes": 2101,
+      "source": "adapt-android.py: SOURCES",
+      "adaptations": [
+        "Java 8 caller-identification and optional spin-wait hint bridge"
+      ]
+    }
+  ],
+  "adapter_sha256": "57f2ac500af3e0c21d88bad1f59677758460283884815052aaf7c1cbf7dcc769",
+  "root_metadata_probe": ".jide-r318/dependencies/without-root-metadata/receipt.json",
+  "reproduce_command": "python3 -B libs/jdt/fetch-dependencies.py --fetch"
+}

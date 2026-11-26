@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 标签栏底部阴影(浅色): 由上(深)到下(透明)的渐变, 只往下投; 叠在编辑器之上(不占布局高度) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#1F000000"
+        android:endColor="#00000000" />
+</shape>

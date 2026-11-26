@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="project_directory_current">当前选中：%1$s</string>
+    <string name="toast_config_updated">已更新 %1$s</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="tab_bar_content_inset">6dp</dimen>
+    <dimen name="tab_bar_top_corner_radius">12dp</dimen>
+    <dimen name="tab_list_item_height">38dp</dimen>
+</resources>

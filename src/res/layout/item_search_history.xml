@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="44dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="4dp"
+    android:background="@drawable/bg_popup_menu_item"
+    android:clickable="true"
+    android:focusable="false">
+
+    <TextView
+        android:id="@+id/search_history_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:paddingEnd="8dp"
+        android:ellipsize="end"
+        android:textSize="14sp"
+        android:textColor="@color/settings_title" />
+
+    <ImageView
+        android:id="@+id/search_history_remove"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_search_close"
+        android:background="@drawable/bg_icon_button"
+        android:clickable="true"
+        android:focusable="false"
+        android:contentDescription="@string/search_remove_history" />
+</LinearLayout>

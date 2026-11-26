@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="git_replace_database_busy">请先保存数据库草稿、关闭数据库操作窗口，并等待当前任务完成，再覆盖项目。</string>
+</resources>

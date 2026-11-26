@@ -1,0 +1,19 @@
+<resources>
+    <style name="DatabaseStructureAction" parent="DatabaseTableAction">
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:padding">7dp</item>
+    </style>
+    <style name="DatabaseStructureCell">
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="DatabaseStructureHeading" parent="DatabaseStructureCell">
+        <item name="android:textSize">11sp</item>
+    </style>
+</resources>
